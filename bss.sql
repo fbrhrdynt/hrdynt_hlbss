@@ -1,6 +1,6 @@
 -- MySQL dump 10.13  Distrib 9.3.0, for macos14.7 (x86_64)
 --
--- Host: localhost    Database: stepoil
+-- Host: localhost    Database: hrdynt_hlbss
 -- ------------------------------------------------------
 -- Server version	9.3.0
 
@@ -40,7 +40,7 @@ CREATE TABLE `additional` (
   PRIMARY KEY (`id_add`),
   KEY `additional_id_wellinfo_foreign` (`id_wellinfo`),
   CONSTRAINT `additional_id_wellinfo_foreign` FOREIGN KEY (`id_wellinfo`) REFERENCES `wellinfo` (`id_wellinfo`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=16 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -49,7 +49,7 @@ CREATE TABLE `additional` (
 
 LOCK TABLES `additional` WRITE;
 /*!40000 ALTER TABLE `additional` DISABLE KEYS */;
-INSERT INTO `additional` VALUES (1,1,'<!-- 🔧 JavaScript: Validasi dan UI -->\r\n<script>\r\nfunction validateCharCount(textareaId, maxLength, counterId) {\r\n    const textarea = document.getElementById(textareaId);\r\n    const counter = document.getElementById(counterId);','const textarea = document.getElementById(textareaId);\r\n                        const counter = document.getElementById(counterId);\r\n                        const currentLength = textarea.value.length;\r\n\r\n                        if','147.32','23.42','130.95','20.82','23.61','3.75','25','3.97','214.78','34.15'),(3,9,'<!-- 🔧 JavaScript: Validasi dan UI -->\r\n<script>\r\nfunction validateCharCount(textareaId, maxLength, counterId) {\r\n    const textarea = document.getElementById(textareaId);\r\n    const counter = document.getElementById(counterId);','const textarea = document.getElementById(textareaId);\r\n                        const counter = document.getElementById(counterId);\r\n                        const currentLength = textarea.value.length;\r\n\r\n                        if','147.32','23.42','130.95','20.82','23.61','3.75','25','3.97','241.63','38.42'),(4,10,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL),(5,11,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL),(6,12,'<!-- 🔧 JavaScript: Validasi dan UI -->\r\n<script>\r\nfunction validateCharCount(textareaId, maxLength, counterId) {\r\n    const textarea = document.getElementById(textareaId);\r\n    const counter = document.getElementById(counterId);','const textarea = document.getElementById(textareaId);\r\n                        const counter = document.getElementById(counterId);\r\n                        const currentLength = textarea.value.length;\r\n\r\n                        if','147.32','23.42','130.95','20.82','23.61','3.75','25','3.97','241.63','38.42'),(7,13,'<!-- 🔧 JavaScript: Validasi dan UI -->\r\n<script>\r\nfunction validateCharCount(textareaId, maxLength, counterId) {\r\n    const textarea = document.getElementById(textareaId);\r\n    const counter = document.getElementById(counterId);','const textarea = document.getElementById(textareaId);\r\n                        const counter = document.getElementById(counterId);\r\n                        const currentLength = textarea.value.length;\r\n\r\n                        if','147.32','23.42','130.95','20.82','23.61','3.75','25','3.97','241.63','38.42'),(8,14,'<!-- 🔧 JavaScript: Validasi dan UI -->\r\n<script>\r\nfunction validateCharCount(textareaId, maxLength, counterId) {\r\n    const textarea = document.getElementById(textareaId)d;\r\n    const counter = document.getElementById(counterId);','const textarea = document.getElementById(textareaId);\r\n                        const counter = document.getElementById(counterId);\r\n                        const currentLength = textarea.value.length;\r\n\r\n                        if','147.32','23.42','130.95','20.82','23.61','3.75','25','3.97','241.63','38.42');
+INSERT INTO `additional` VALUES (11,17,'sdfdsfsd','fdsfsdf','-1.89','-0.3','-1.68','-0.27','-16.33','-2.6','-172.55','-27.43','-10.88','-1.73'),(15,21,'sdfdsfsd','fdsfsdf','-1.89','-0.3','-1.68','-0.27','-16.33','-2.6','-172.55','-27.43','-10.88','-1.73');
 /*!40000 ALTER TABLE `additional` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -156,7 +156,7 @@ CREATE TABLE `cuttingsbypassed` (
   PRIMARY KEY (`id_cuttingbypassed`),
   KEY `cuttingsbypassed_id_wellinfo_foreign` (`id_wellinfo`),
   CONSTRAINT `cuttingsbypassed_id_wellinfo_foreign` FOREIGN KEY (`id_wellinfo`) REFERENCES `wellinfo` (`id_wellinfo`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=16 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -165,7 +165,7 @@ CREATE TABLE `cuttingsbypassed` (
 
 LOCK TABLES `cuttingsbypassed` WRITE;
 /*!40000 ALTER TABLE `cuttingsbypassed` DISABLE KEYS */;
-INSERT INTO `cuttingsbypassed` VALUES (1,1,69,43,44,'Feet',55,'Metre','2025-04-11 08:00:01','2025-04-11 08:08:23'),(3,9,69,43,44,'Feet',55,'Metre','2025-04-11 08:58:06','2025-04-11 08:58:06'),(4,10,0,0,0,'Metre',0,'Metre','2025-04-11 09:09:17','2025-04-11 09:09:17'),(5,11,0,0,0,'Metre',0,'Metre','2025-04-17 11:40:26','2025-04-17 11:40:26'),(6,12,69,43,44,'Feet',55,'Metre','2025-05-06 09:33:22','2025-05-06 09:33:22'),(7,13,69,43,44,'Feet',55,'Metre','2025-05-06 09:33:28','2025-05-06 09:33:28'),(8,14,69,43,44,'Feet',55,'Metre','2025-05-07 09:41:54','2025-05-07 09:41:54');
+INSERT INTO `cuttingsbypassed` VALUES (11,17,17,223,1222,'Metre',33,'Metre','2025-06-16 00:52:08','2025-06-16 01:49:25'),(15,21,17,223,1222,'Metre',33,'Metre','2025-06-17 09:48:00','2025-06-17 09:48:00');
 /*!40000 ALTER TABLE `cuttingsbypassed` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -187,7 +187,7 @@ CREATE TABLE `dailywaste` (
   PRIMARY KEY (`id_dailywaste`),
   KEY `dailywaste_id_wellinfo_foreign` (`id_wellinfo`),
   CONSTRAINT `dailywaste_id_wellinfo_foreign` FOREIGN KEY (`id_wellinfo`) REFERENCES `wellinfo` (`id_wellinfo`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=16 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -196,7 +196,7 @@ CREATE TABLE `dailywaste` (
 
 LOCK TABLES `dailywaste` WRITE;
 /*!40000 ALTER TABLE `dailywaste` DISABLE KEYS */;
-INSERT INTO `dailywaste` VALUES (1,1,396.03,2.12,0,'2025-04-10 06:58:31','2025-04-11 07:29:16'),(3,9,396.03,2.12,0,'2025-04-11 08:58:06','2025-04-11 08:58:06'),(4,10,NULL,NULL,NULL,'2025-04-11 09:09:17','2025-04-11 09:09:17'),(5,11,NULL,NULL,NULL,'2025-04-17 11:40:26','2025-04-17 11:40:26'),(6,12,396.03,2.12,0,'2025-05-06 09:33:22','2025-05-06 09:33:22'),(7,13,396.03,2.12,0,'2025-05-06 09:33:28','2025-05-06 09:33:28'),(8,14,435.23,2.12,0,'2025-05-07 09:41:54','2025-05-16 10:19:02');
+INSERT INTO `dailywaste` VALUES (11,17,1258.84,-0.14,0,'2025-06-16 00:52:08','2025-06-16 01:49:46'),(15,21,1258.84,-0.14,0,'2025-06-17 09:48:00','2025-06-17 09:48:00');
 /*!40000 ALTER TABLE `dailywaste` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -224,7 +224,7 @@ CREATE TABLE `desanders` (
   PRIMARY KEY (`id_desander`),
   KEY `desanders_id_wellinfo_foreign` (`id_wellinfo`),
   CONSTRAINT `desanders_id_wellinfo_foreign` FOREIGN KEY (`id_wellinfo`) REFERENCES `wellinfo` (`id_wellinfo`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=20 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -233,7 +233,7 @@ CREATE TABLE `desanders` (
 
 LOCK TABLES `desanders` WRITE;
 /*!40000 ALTER TABLE `desanders` DISABLE KEYS */;
-INSERT INTO `desanders` VALUES (1,1,2,'-0.59','4','9.3','10.30','9','1','18.00','23','2025-04-03 04:34:47','2025-04-09 06:00:27'),(7,9,2,'-0.59','4','9.3','10.30','9','1','18.00','23','2025-04-11 08:58:06','2025-04-11 08:58:06'),(8,10,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2025-04-11 09:09:17','2025-04-11 09:09:17'),(9,11,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2025-04-17 11:40:26','2025-04-17 11:40:26'),(10,12,2,'-0.59','4','9.3','10.30','9','1','18.00','23','2025-05-06 09:33:22','2025-05-06 09:33:22'),(11,13,2,'-0.59','4','9.3','10.30','9','1','18.00','23','2025-05-06 09:33:28','2025-05-06 09:33:28'),(12,14,2,'-0.59','4','9.3','10.30','9','1','18.00','23','2025-05-07 09:41:54','2025-05-07 09:41:54');
+INSERT INTO `desanders` VALUES (15,17,12,'0.23','7','6','8','2','12','312.00','120','2025-06-16 00:52:08','2025-06-16 01:34:38'),(19,21,12,'0.23','7','6','8','2','12','312.00','120','2025-06-17 09:48:00','2025-06-17 09:48:00');
 /*!40000 ALTER TABLE `desanders` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -261,7 +261,7 @@ CREATE TABLE `desilters` (
   PRIMARY KEY (`id_desilter`),
   KEY `desilters_id_wellinfo_foreign` (`id_wellinfo`),
   CONSTRAINT `desilters_id_wellinfo_foreign` FOREIGN KEY (`id_wellinfo`) REFERENCES `wellinfo` (`id_wellinfo`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=20 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -270,7 +270,7 @@ CREATE TABLE `desilters` (
 
 LOCK TABLES `desilters` WRITE;
 /*!40000 ALTER TABLE `desilters` DISABLE KEYS */;
-INSERT INTO `desilters` VALUES (1,1,4,'3.21','9.3','8.1','10.3','10','3.2','134.40','120','2025-04-03 04:34:47','2025-04-09 06:25:21'),(7,9,4,'3.21','9.3','8.1','10.3','10','3.2','134.40','120','2025-04-11 08:58:06','2025-04-11 08:58:06'),(8,10,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2025-04-11 09:09:17','2025-04-11 09:09:17'),(9,11,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2025-04-17 11:40:26','2025-04-17 11:40:26'),(10,12,4,'3.21','9.3','8.1','10.3','10','3.2','134.40','120','2025-05-06 09:33:22','2025-05-06 09:33:22'),(11,13,4,'3.21','9.3','8.1','10.3','10','3.2','134.40','120','2025-05-06 09:33:28','2025-05-06 09:33:28'),(12,14,4,'3.21','9.3','8.1','10.3','10','3.2','134.40','120','2025-05-07 09:41:54','2025-05-07 09:41:54');
+INSERT INTO `desilters` VALUES (15,17,13,'10.34','7','6','12','32','12','4992.00','122','2025-06-16 00:52:08','2025-06-16 01:36:12'),(19,21,13,'10.34','7','6','12','32','12','4992.00','122','2025-06-17 09:48:00','2025-06-17 09:48:00');
 /*!40000 ALTER TABLE `desilters` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -412,7 +412,7 @@ CREATE TABLE `details` (
   PRIMARY KEY (`id_details`),
   KEY `fk_details_wellinfo` (`id_wellinfo`),
   CONSTRAINT `fk_details_wellinfo` FOREIGN KEY (`id_wellinfo`) REFERENCES `wellinfo` (`id_wellinfo`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=21 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -421,7 +421,7 @@ CREATE TABLE `details` (
 
 LOCK TABLES `details` WRITE;
 /*!40000 ALTER TABLE `details` DISABLE KEYS */;
-INSERT INTO `details` VALUES (1,1,'OBM-SB','feet',2000,17.5,'PDC',10,9.7,'ppg',2500,163.69,'bbls',60,3.2,'2025-04-05',800,4.5,0.78,'OBM-SB','Drilling 17.5',950,24,18,0.3,62.5,50000,30,'degc','72.5/27.5',550,2.6,'Shaker #1','Model X1','API 1001','01','Shaker #2','Model X2','API 1002','02','Shaker #3','Model X3','API 1003','03','Shaker #4','Model X4','API 1004','04','Shaker #5','Model X5','API 1005','05','Shaker #6','Model X6','API 1006','07','berubahh','CFSN1','1000FRDRYER','FRDREYR',3.5,2500,1500,'HOLDINGTANK','HOLDINGTANK','CUTTINGSKIPS',8,50,10.6,9.8,22.4,'46.83','3.17','10.84','36.28','2222','HNH','FRDREYR',3.5,2500,1500,'HOLDINGTANK','HOLDINGTANK','CUTTINGSKIPS',8,50,10.6,9.8,22.4,'46.83','3.17','10.84','36.28','CFSN3','1000GBD','BARITE',3.5,2500,1200,'-','-','-',8,50,9.3,8.1,10.3,'22.73','27.27','42.81','311.69','CDU-SN111','WSM01',0.002,10,10.6,900,2201,'CDU-SN22','WSM04',0.222,10,9.2,900,122,'2025-04-03 04:34:47','2025-04-08 03:30:40'),(8,9,'OBM-SB','feet',2000,17.5,'PDC',10,9.7,'ppg',2500,163.69,'bbls',60,3.2,'2025-04-05',800,4.5,0.78,'OBM-SB','Drilling 17.5',950,24,18,0.3,62.5,50000,30,'degc','72.5/27.5',550,2.6,'Shaker #1','Model X1','API 1001','01','Shaker #2','Model X2','API 1002','02','Shaker #3','Model X3','API 1003','03','Shaker #4','Model X4','API 1004','04','Shaker #5','Model X5','API 1005','05','Shaker #6','Model X6','API 1006','07','berubahh','CFSN1','1000FRDRYER','FRDREYR',3.5,2500,1500,'OVERBOARD','CUTTINGSKIPS','SANDTRAPTANK',8,50,10.6,9.8,22.4,'46.83','3.17','10.84','36.28','2222','HNH','FRDREYR',3.5,2500,1500,'SANDTRAPTANK','ACTIVETANK','JUMBOBAG',8,50,10.6,9.8,22.4,'46.83','3.17','10.84','36.28','CFSN3','1000GBD','BARITE',3.5,2500,1200,'OVERBOARD','CUTTINGSKIPS','JUMBOBAG',9,50,9.3,8.1,10.3,'22.73','27.27','48.16','350.65','CDU-SN111','WSM01',0.002,10,10.6,900,2201,'CDU-SN22','WSM04',0.222,10,9.2,900,122,'2025-04-11 08:58:06','2025-04-14 06:18:13'),(9,10,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2025-04-11 09:09:17','2025-04-11 09:09:17'),(10,11,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2025-04-17 11:40:26','2025-04-17 11:40:26'),(11,12,'OBM-SB','feet',2000,17.5,'PDC',10,9.7,'ppg',2500,163.69,'bbls',60,3.2,'2025-04-05',800,4.5,0.78,'OBM-SB','Drilling 17.5',950,24,18,0.3,62.5,50000,30,'degc','72.5/27.5',550,2.6,'Shaker #1','Model X1','API 1001','01','Shaker #2','Model X2','API 1002','02','Shaker #3','Model X3','API 1003','03','Shaker #4','Model X4','API 1004','04','Shaker #5','Model X5','API 1005','05','Shaker #6','Model X6','API 1006','07','berubahh','CFSN1','1000FRDRYER','FRDREYR',3.5,2500,1500,'OVERBOARD','CUTTINGSKIPS','SANDTRAPTANK',8,50,10.6,9.8,22.4,'46.83','3.17','10.84','36.28','2222','HNH','FRDREYR',3.5,2500,1500,'SANDTRAPTANK','ACTIVETANK','JUMBOBAG',8,50,10.6,9.8,22.4,'46.83','3.17','10.84','36.28','CFSN3','1000GBD','BARITE',3.5,2500,1200,'OVERBOARD','CUTTINGSKIPS','JUMBOBAG',9,50,9.3,8.1,10.3,'22.73','27.27','48.16','350.65','CDU-SN111','WSM01',0.002,10,10.6,900,2201,'CDU-SN22','WSM04',0.222,10,9.2,900,122,'2025-05-06 09:33:22','2025-05-06 09:33:22'),(12,13,'OBM-SB','feet',2000,17.5,'PDC',10,9.7,'ppg',2500,163.69,'bbls',60,3.2,'2025-04-05',800,4.5,0.78,'OBM-SB','Drilling 17.5',950,24,18,0.3,62.5,50000,30,'degc','72.5/27.5',550,2.6,'Shaker #1','Model X1','API 1001','01','Shaker #2','Model X2','API 1002','02','Shaker #3','Model X3','API 1003','03','Shaker #4','Model X4','API 1004','04','Shaker #5','Model X5','API 1005','05','Shaker #6','Model X6','API 1006','07','berubahh','CFSN1','1000FRDRYER','FRDREYR',3.5,2500,1500,'OVERBOARD','CUTTINGSKIPS','SANDTRAPTANK',8,50,10.6,9.8,22.4,'46.83','3.17','10.84','36.28','2222','HNH','FRDREYR',3.5,2500,1500,'SANDTRAPTANK','ACTIVETANK','JUMBOBAG',8,50,10.6,9.8,22.4,'46.83','3.17','10.84','36.28','CFSN3','1000GBD','BARITE',3.5,2500,1200,'OVERBOARD','CUTTINGSKIPS','JUMBOBAG',9,50,9.3,8.1,10.3,'22.73','27.27','48.16','350.65','CDU-SN111','WSM01',0.002,10,10.6,900,2201,'CDU-SN22','WSM04',0.222,10,9.2,900,122,'2025-05-06 09:33:28','2025-05-06 09:33:28'),(13,14,'OBM-SB','feet',2000,17.5,'PDC',10,9.7,'ppg',2500,163.69,'bbls',60,3.2,'2025-04-05',800,4.5,0.78,'OBM-SB','Drilling 17.5',950,24,18,0.3,62.5,50000,30,'degc','72.5/27.5',550,2.6,'Shaker #1','Model X1','API 1001','01','Shaker #2','Model X2','API 1002','02','Shaker #3','Model X3','API 1003','03','Shaker #4','Model X4','API 1004','04','Shaker #5','Model X5','API 1005','05','Shaker #6','Model X6','API 1006','07','berubahh','CFSN1','1000FRDRYER','FRDREYR',3.5,2500,1500,'OVERBOARD','CUTTINGSKIPS','SANDTRAPTANK',8,50,10.6,9.8,22.4,'46.83','3.17','10.84','36.28','2222','HNH','FRDREYR',3.5,2500,1500,'SANDTRAPTANK','ACTIVETANK','JUMBOBAG',8,50,10.6,9.8,22.4,'46.83','3.17','10.84','36.28','CFSN3','1000GBD','BARITE',3.5,2500,1200,'OVERBOARD','CUTTINGSKIPS','JUMBOBAG',9,50,9.3,8.1,10.3,'22.73','27.27','48.16','350.65','CDU-SN111','WSM01',0.002,10,10.6,900,2201,'CDU-SN22','WSM04',0.222,10,9.2,900,122,'2025-05-07 09:41:54','2025-05-07 09:41:54');
+INSERT INTO `details` VALUES (16,17,'WB-WBH','feet',1234,12.8,'12',10,7,'sp.gr',1222,-2.1,'bbls',12,12,'2025-06-17',12,12,12,'WB-WB','12',12,12,12,12,12,12,12,'degc',NULL,12,12,'Shaker #1','111','111','111','Shaker #2','22','22','22','Shaker #3','33','33','33','Shaker #4','44','44','44','Shaker #5','55','55','55','Shaker #6','66','66','66','123456','1234','7200VFD','FRDREYR',12,12,34,'INTERMEDIATETANK','SANDTRAPTANK','ACTIVETANK',12,12,23,12,34,'6.00','6.00','46.64','102.86','345','1000VFD','BARITE',45,34,34,'OVERBOARD','CUTTINGSKIPS','CUTTINGSKIPS',12,45,3,34,12,'-18.41','63.41','173.95','1087.01','765','HNH','SLDREMOVAL',23,322,123,'ACTIVETANK','HOLDINGTANK','CUTTINGSKIPS',2,12,34,12,23,'-12.00','24.00','21.03','68.57','123','CSI',12,23,23,45,2333,'345','WSM02',12,122,32,12,2222,'2025-06-16 00:52:08','2025-06-16 01:32:15'),(20,21,'WB-WBH','feet',1234,12.8,'12',10,7,'sp.gr',1222,-2.1,'bbls',12,12,'2025-06-17',12,12,12,'WB-WB','12',12,12,12,12,12,12,12,'degc',NULL,12,12,'Shaker #1','111','111','111','Shaker #2','22','22','22','Shaker #3','33','33','33','Shaker #4','44','44','44','Shaker #5','55','55','55','Shaker #6','66','66','66','123456','1234','7200VFD','FRDREYR',12,12,34,'INTERMEDIATETANK','SANDTRAPTANK','ACTIVETANK',12,12,23,12,34,'6.00','6.00','46.64','102.86','345','1000VFD','BARITE',45,34,34,'OVERBOARD','CUTTINGSKIPS','CUTTINGSKIPS',12,45,3,34,12,'-18.41','63.41','173.95','1087.01','765','HNH','SLDREMOVAL',23,322,123,'ACTIVETANK','HOLDINGTANK','CUTTINGSKIPS',2,12,34,12,23,'-12.00','24.00','21.03','68.57','123','CSI',12,23,23,45,2333,'345','WSM02',12,122,32,12,2222,'2025-06-17 09:48:00','2025-06-17 09:48:00');
 /*!40000 ALTER TABLE `details` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -527,7 +527,7 @@ CREATE TABLE `personnel` (
   PRIMARY KEY (`id_personnel`),
   KEY `personnel_id_wellinfo_foreign` (`id_wellinfo`),
   CONSTRAINT `personnel_id_wellinfo_foreign` FOREIGN KEY (`id_wellinfo`) REFERENCES `wellinfo` (`id_wellinfo`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -536,7 +536,7 @@ CREATE TABLE `personnel` (
 
 LOCK TABLES `personnel` WRITE;
 /*!40000 ALTER TABLE `personnel` DISABLE KEYS */;
-INSERT INTO `personnel` VALUES (1,1,'Person A','Person B','Person D','Person E','2025-04-14 09:39:38','2025-04-14 09:39:38'),(2,9,'Febro','Anggara','Dimas','Setiawan','2025-04-14 09:51:44','2025-04-14 09:53:33'),(3,11,'','','','','2025-04-17 11:43:37','2025-04-17 11:43:37'),(4,13,'ff1','ff3','ss3','rr3','2025-05-07 08:15:57','2025-05-07 08:16:11');
+INSERT INTO `personnel` VALUES (5,17,'ee','ee','ee','ee','2025-06-16 01:52:01','2025-06-16 01:52:06');
 /*!40000 ALTER TABLE `personnel` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -686,7 +686,7 @@ CREATE TABLE `projects` (
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id_project`),
   KEY `projects_kodeakses_index` (`kodeakses`)
-) ENGINE=InnoDB AUTO_INCREMENT=36 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=39 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -695,7 +695,7 @@ CREATE TABLE `projects` (
 
 LOCK TABLES `projects` WRITE;
 /*!40000 ALTER TABLE `projects` DISABLE KEYS */;
-INSERT INTO `projects` VALUES (1,'CO12344','MEDCO','GRISSIK','CO12344.jpeg','GRS-001',85496,'2025-04-03 04:34:46','2025-04-14 08:39:41'),(34,'SLB001','SLB','MI','SLB001.png','CIB',58968,'2025-04-11 09:09:17','2025-04-11 09:09:17'),(35,'SOL0001','Petronas','Esar','SOL0001.png','BTJTB',19047,'2025-04-17 11:40:26','2025-04-17 11:40:26');
+INSERT INTO `projects` VALUES (37,'123','123','123','123.png','12',38016,'2025-06-16 00:52:08','2025-06-16 00:52:08');
 /*!40000 ALTER TABLE `projects` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -710,10 +710,10 @@ CREATE TABLE `retorts` (
   `id_retort` bigint unsigned NOT NULL AUTO_INCREMENT,
   `id_wellinfo` bigint unsigned NOT NULL,
   `rt_sh_sampletime` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `rt_cdu_sampletime` int DEFAULT NULL,
-  `rt_cf1_sampletime` int DEFAULT NULL,
-  `rt_cf2_sampletime` int DEFAULT NULL,
-  `rt_cf3_sampletime` int DEFAULT NULL,
+  `rt_cdu_sampletime` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `rt_cf1_sampletime` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `rt_cf2_sampletime` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `rt_cf3_sampletime` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `rt_sh_sampledepth` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `rt_sh_emptycell` decimal(10,2) DEFAULT NULL,
   `rt_sh_emptycellwetsamp` decimal(10,2) DEFAULT NULL,
@@ -808,7 +808,7 @@ CREATE TABLE `retorts` (
   PRIMARY KEY (`id_retort`),
   KEY `retorts_id_wellinfo_foreign` (`id_wellinfo`),
   CONSTRAINT `retorts_id_wellinfo_foreign` FOREIGN KEY (`id_wellinfo`) REFERENCES `wellinfo` (`id_wellinfo`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=21 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -817,7 +817,7 @@ CREATE TABLE `retorts` (
 
 LOCK TABLES `retorts` WRITE;
 /*!40000 ALTER TABLE `retorts` DISABLE KEYS */;
-INSERT INTO `retorts` VALUES (1,1,NULL,NULL,NULL,NULL,NULL,'2300',855.00,950.00,925.00,63.00,6.60,18.50,84.00,95.00,70.00,21.00,14.40,1.27,90.00,116.68,186.69,15.16,2200.00,855.00,954.00,927.00,63.00,15.40,4.60,82.00,99.00,72.00,19.00,3.60,0.21,80.00,17.38,27.81,3.64,2200.00,855.00,948.00,922.00,63.00,8.40,9.70,79.00,93.00,67.00,16.00,7.60,0.54,100.00,7.97,12.75,8.17,2200.00,855.00,948.00,922.00,63.00,8.30,8.60,78.00,93.00,67.00,15.00,6.70,0.46,100.00,7.19,11.50,7.20,2200.00,855.00,948.00,922.00,63.00,8.30,8.60,78.00,93.00,67.00,15.00,6.70,0.46,100.00,61.75,98.80,7.20,22.40,35.80,91.30,146.10,'2025-04-09 06:53:06','2025-04-11 08:05:58'),(8,9,'0',0,0,0,0,'2300',855.00,950.00,925.00,63.00,6.60,18.50,84.00,95.00,70.00,21.00,14.40,1.27,90.00,116.68,186.69,15.16,2200.00,855.00,954.00,927.00,63.00,15.40,4.60,82.00,99.00,72.00,19.00,3.60,0.21,80.00,17.38,27.81,3.64,2200.00,855.00,948.00,922.00,63.00,8.40,9.70,79.00,93.00,67.00,16.00,7.60,0.54,100.00,7.97,12.75,8.17,2200.00,855.00,948.00,922.00,63.00,8.30,8.60,78.00,93.00,67.00,15.00,6.70,0.46,100.00,7.19,11.50,7.20,2200.00,855.00,948.00,922.00,63.00,8.30,8.60,78.00,93.00,67.00,15.00,6.70,0.46,100.00,69.47,111.15,7.20,14.70,23.50,91.30,146.10,'2025-04-11 08:58:06','2025-04-14 10:22:29'),(9,10,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2025-04-11 09:09:17','2025-04-11 09:09:17'),(10,11,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2025-04-17 11:40:26','2025-04-17 11:40:26'),(11,12,'0',0,0,0,0,'2300',855.00,950.00,925.00,63.00,6.60,18.50,84.00,95.00,70.00,21.00,14.40,1.27,90.00,116.68,186.69,15.16,2200.00,855.00,954.00,927.00,63.00,15.40,4.60,82.00,99.00,72.00,19.00,3.60,0.21,80.00,17.38,27.81,3.64,2200.00,855.00,948.00,922.00,63.00,8.40,9.70,79.00,93.00,67.00,16.00,7.60,0.54,100.00,7.97,12.75,8.17,2200.00,855.00,948.00,922.00,63.00,8.30,8.60,78.00,93.00,67.00,15.00,6.70,0.46,100.00,7.19,11.50,7.20,2200.00,855.00,948.00,922.00,63.00,8.30,8.60,78.00,93.00,67.00,15.00,6.70,0.46,100.00,69.47,111.15,7.20,14.70,23.50,91.30,146.10,'2025-05-06 09:33:22','2025-05-06 09:33:22'),(12,13,'0',0,0,0,0,'2300',855.00,950.00,925.00,63.00,6.60,18.50,84.00,95.00,70.00,21.00,14.40,1.27,90.00,116.68,186.69,15.16,2200.00,855.00,954.00,927.00,63.00,15.40,4.60,82.00,99.00,72.00,19.00,3.60,0.21,80.00,17.38,27.81,3.64,2200.00,855.00,948.00,922.00,63.00,8.40,9.70,79.00,93.00,67.00,16.00,7.60,0.54,100.00,7.97,12.75,8.17,2200.00,855.00,948.00,922.00,63.00,8.30,8.60,78.00,93.00,67.00,15.00,6.70,0.46,100.00,7.19,11.50,7.20,2200.00,855.00,948.00,922.00,63.00,8.30,8.60,78.00,93.00,67.00,15.00,6.70,0.46,100.00,69.47,111.15,7.20,14.70,23.50,91.30,146.10,'2025-05-06 09:33:28','2025-05-06 09:33:28'),(13,14,'0',0,0,0,0,'2300',855.00,950.00,925.00,63.00,6.60,18.50,84.00,95.00,70.00,21.00,14.40,1.27,90.00,116.68,186.69,15.16,2200.00,855.00,954.00,927.00,63.00,15.40,4.60,82.00,99.00,72.00,19.00,3.60,0.21,80.00,17.38,27.81,3.64,2200.00,855.00,948.00,922.00,63.00,8.40,9.70,79.00,93.00,67.00,16.00,7.60,0.54,100.00,7.97,12.75,8.17,2200.00,855.00,948.00,922.00,63.00,8.30,8.60,78.00,93.00,67.00,15.00,6.70,0.46,100.00,7.19,11.50,7.20,2200.00,855.00,948.00,922.00,63.00,8.30,8.60,78.00,93.00,67.00,15.00,6.70,0.46,100.00,69.47,111.15,7.20,14.70,23.50,91.30,146.10,'2025-05-07 09:41:54','2025-05-07 09:41:54');
+INSERT INTO `retorts` VALUES (16,17,'1020','308','1323','1185','186','1234',12.00,55.00,99.00,88.00,66.00,-6.40,77.00,43.00,87.00,-11.00,-77.00,-7.30,90.00,1.65,13.79,-179.07,1234.00,12.00,55.00,99.00,88.00,66.00,-6.40,77.00,43.00,87.00,-11.00,-77.00,-7.30,80.00,1.47,12.26,-179.07,1234.00,12.00,55.00,99.00,88.00,66.00,-6.40,77.00,43.00,87.00,-11.00,-77.00,-7.30,100.00,14.30,119.19,-179.07,1245.00,12.00,55.00,99.00,88.00,66.00,-6.40,77.00,43.00,87.00,-11.00,-77.00,-7.30,100.00,151.16,1259.63,-179.07,1234.00,12.00,55.00,99.00,88.00,66.00,-6.40,77.00,43.00,87.00,-11.00,-77.00,-7.30,100.00,9.54,79.46,-179.07,-174.80,-1456.80,123.30,99.80,'2025-06-16 00:52:08','2025-06-16 01:47:57'),(20,21,'1020','308','1323','1185','186','1234',12.00,55.00,99.00,88.00,66.00,-6.40,77.00,43.00,87.00,-11.00,-77.00,-7.30,90.00,1.65,13.79,-179.07,1234.00,12.00,55.00,99.00,88.00,66.00,-6.40,77.00,43.00,87.00,-11.00,-77.00,-7.30,80.00,1.47,12.26,-179.07,1234.00,12.00,55.00,99.00,88.00,66.00,-6.40,77.00,43.00,87.00,-11.00,-77.00,-7.30,100.00,14.30,119.19,-179.07,1245.00,12.00,55.00,99.00,88.00,66.00,-6.40,77.00,43.00,87.00,-11.00,-77.00,-7.30,100.00,151.16,1259.63,-179.07,1234.00,12.00,55.00,99.00,88.00,66.00,-6.40,77.00,43.00,87.00,-11.00,-77.00,-7.30,100.00,9.54,79.46,-179.07,-174.80,-1456.80,123.30,99.80,'2025-06-17 09:48:00','2025-06-17 09:48:00');
 /*!40000 ALTER TABLE `retorts` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -907,7 +907,7 @@ CREATE TABLE `wellinfo` (
   PRIMARY KEY (`id_wellinfo`),
   KEY `wellinfo_id_project_foreign` (`id_project`),
   CONSTRAINT `wellinfo_id_project_foreign` FOREIGN KEY (`id_project`) REFERENCES `projects` (`id_project`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=22 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -916,7 +916,7 @@ CREATE TABLE `wellinfo` (
 
 LOCK TABLES `wellinfo` WRITE;
 /*!40000 ALTER TABLE `wellinfo` DISABLE KEYS */;
-INSERT INTO `wellinfo` VALUES (1,'2025-04-03',1,'PLT','WNnn','2025-04-03','CKRs','FBR','sfbrd','HRD','1','NO','2025-04-03 04:34:47','2025-04-11 08:16:52'),(9,'2025-04-11',1,'dsd','gfgf','2025-04-03','dsds','r3ed','544','4tgf','2','YES','2025-04-11 08:58:06','2025-05-06 09:33:04'),(10,'2025-04-11',34,'SLB001','CIB','2025-04-11','','','','','1','NO','2025-04-11 09:09:17','2025-04-11 09:09:17'),(11,'2025-04-17',35,'SOL0001','BTJTB','2025-04-17','','','','','1','YES','2025-04-17 11:40:26','2025-04-17 11:44:20'),(12,'2025-05-06',1,'dsd','gfgf','2025-04-03','dsds','r3ed','544','4tgf','3','NO','2025-05-06 09:33:22','2025-05-06 09:33:22'),(13,'2025-05-06',1,'dsd','gfgf','2025-04-03','dsds','r3ed','544','4tgf','4','YES','2025-05-06 09:33:28','2025-05-07 08:14:53'),(14,'2025-05-07',1,'dsd','gfgf','2025-04-03','dsds','r3ed','544','4tgf','5','YES','2025-05-07 09:41:54','2025-05-07 09:42:00');
+INSERT INTO `wellinfo` VALUES (17,'2025-06-16',37,'123','12','2025-06-16','ddd','ddd','qqw','1233','1','NO','2025-06-16 00:52:08','2025-06-17 09:49:48'),(21,'2025-06-17',37,'123','12','2025-06-16','ddd','ddd','qqw','1233','2','NO','2025-06-17 09:48:00','2025-06-17 09:48:56');
 /*!40000 ALTER TABLE `wellinfo` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -938,7 +938,7 @@ CREATE TABLE `xusers` (
   `id_project` int DEFAULT NULL,
   `status` enum('Y','N') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Y',
   PRIMARY KEY (`id_user`)
-) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=16 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -947,7 +947,7 @@ CREATE TABLE `xusers` (
 
 LOCK TABLES `xusers` WRITE;
 /*!40000 ALTER TABLE `xusers` DISABLE KEYS */;
-INSERT INTO `xusers` VALUES (8,'febroherdyanto','Febro Herdyanto Administrator','febroherdyanto98@gmail.com','febroherdyanto','$2y$10$pwSkaenz6t7QrGtPfuI.FOdoExWLf4r4lsQFCnL5TqDzTRfKoslDO','MASTER',NULL,'Y'),(10,'H248044','Bobby Setiawan','bobby.setiawan@halli.com','bobby.setiawan','$2y$12$NyUQfUteCE9xaAvwTDo7pebfNKdnx7rFeMvDTjEATmQq26NBVODj6','Supervisor',0,'Y'),(11,'operator','OP Baru','op@g.co','operator','$2y$12$dGjp7nmU28Fgaia06MKsKuBV5MzQK920/9ILpw.C/beCX79zr98X6','Operator',1,'Y');
+INSERT INTO `xusers` VALUES (8,'febroherdyanto','Febro Herdyanto Administrator','febroherdyanto98@gmail.com','febroherdyanto','$2y$10$pwSkaenz6t7QrGtPfuI.FOdoExWLf4r4lsQFCnL5TqDzTRfKoslDO','Supervisor',37,'Y'),(10,'H248044','Bobby Setiawan','bobby.setiawan@halli.com','bobby.setiawan','$2y$12$NyUQfUteCE9xaAvwTDo7pebfNKdnx7rFeMvDTjEATmQq26NBVODj6','Supervisor',0,'Y'),(11,'operator','OP Baru','op@g.co','operator','$2y$12$dGjp7nmU28Fgaia06MKsKuBV5MzQK920/9ILpw.C/beCX79zr98X6','Operator',37,'Y'),(13,'a','a','a@a.cp','a','$2y$12$LYNJFPvXfONsXLG8fLZLAeoc543suq11AY5yg9OucxmGJsAgyTova','Operator',37,'Y');
 /*!40000 ALTER TABLE `xusers` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -960,4 +960,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-06-06  1:18:07
+-- Dump completed on 2025-06-19  0:03:27

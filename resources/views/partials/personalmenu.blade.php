@@ -48,9 +48,16 @@ $user = auth()->user();
 
 
         @php
+          use App\Models\Wellinfo;
             $projectId = request()->route('project_id') ?? request('project_id');
             $wellinfoId = request()->route('wellinfo_id') ?? null;
             $assets = request()->route('assets') ?? null;
+
+            $lockReport = null;
+            if ($wellinfoId) {
+                $wellinfo = Wellinfo::find($wellinfoId);
+                $lockReport = $wellinfo?->lockreport;
+            }
         @endphp
 
         @if (Request::is('projects/details/*'))
@@ -73,7 +80,8 @@ $user = auth()->user();
                             <span class="oA7zcT_42jVeFuWTXQnq">Current Report</span>
                         </a>
                     </li>
-@if($wellinfo->lockreport === 'NO')
+                  
+                  @if ($lockReport === 'NO')
                     {{-- Edit Report --}}
                     <li>
                         <a href="{{ url("projects/details/{$projectId}/{$wellinfoId}/edit-first") }}"
@@ -186,6 +194,7 @@ $user = auth()->user();
                             <span class="oA7zcT_42jVeFuWTXQnq">Retort Worksheet</span>
                         </a>
                     </li>
+                  
 
                     {{-- Edit Cuttings by Passed --}}
                     <li>
@@ -213,7 +222,7 @@ $user = auth()->user();
                             <span class="oA7zcT_42jVeFuWTXQnq">Personnel</span>
                         </a>
                     </li>
-@endif
+                  @endif
 
 
                 @endif

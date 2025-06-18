@@ -12,7 +12,7 @@
                     <h2 class="text-2xl font-semibold leading-tight">Report Details</h2>
                 </div>
                 <div class="flex gap-4 items-center">
-                    {{-- LOCK / UNLOCK --}}
+                {{-- LOCK / UNLOCK --}}
                     @if($wellinfo->lockreport === 'NO')
                     <button 
                         onclick="confirmLock({{ $wellinfo->id_wellinfo }})"
@@ -20,6 +20,7 @@
                         title="Lock Report">
                         <i class="fa-solid fa-lock text-blue-600 group-hover:text-white text-lg"></i>
                     </button>
+
                     <script>
                     function confirmLock(wellinfoId) {
                         Swal.fire({
@@ -32,11 +33,39 @@
                             confirmButtonText: 'Yes, lock it!'
                         }).then((result) => {
                             if (result.isConfirmed) {
-                                window.location.href = '/wellinfo/lock/' + wellinfoId;
+                                fetch(`/wellinfo/lock/${wellinfoId}`, {
+                                    method: 'GET',
+                                    headers: {
+                                        'Accept': 'application/json'
+                                    }
+                                })
+                                .then(response => {
+                                    if (!response.ok) {
+                                        throw new Error('Failed to lock the report.');
+                                    }
+                                    return response.json();
+                                })
+                                .then(data => {
+                                    if (data.status) {
+                                        Swal.fire({
+                                            icon: 'success',
+                                            title: 'Locked!',
+                                            text: data.message
+                                        }).then(() => {
+                                            location.reload();
+                                        });
+                                    } else {
+                                        Swal.fire('Error', 'Something went wrong', 'error');
+                                    }
+                                })
+                                .catch(error => {
+                                    Swal.fire('Error', error.message, 'error');
+                                });
                             }
                         });
                     }
                     </script>
+
                     @else
                     {{-- UNLOCK via Swal --}}
                     <a href="javascript:void(0)" 
@@ -239,8 +268,8 @@ function onPrintClick() {
             datasets: [{
                 label: '% Oil-on-Cuttings',
                 data: oocData,
-                backgroundColor: 'rgba(43, 117, 68, 1)',
-                borderColor: 'rgba(0, 100, 0, 1)',
+                backgroundColor: 'rgb(217, 0, 22)',
+                borderColor: 'rgb(210, 56, 72)',
                 borderWidth: 1
             }]
         },
@@ -308,7 +337,7 @@ function onDownloadClick() {
             datasets: [{
                 label: '% Oil-on-Cuttings',
                 data: oocData,
-                backgroundColor: 'rgba(43, 117, 68, 1)'
+                backgroundColor: 'rgb(217, 0, 22)'
             }]
         },
         options: {

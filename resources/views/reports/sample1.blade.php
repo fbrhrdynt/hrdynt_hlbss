@@ -18,7 +18,7 @@
             
         }
         .bghijau{
-            background-color: #267544;
+            background-color: #d90017;
             color: white;
             text-align: center;
         }
@@ -44,12 +44,12 @@
     <table width="100%">
         <tr class="center">
             @php
-                $logoPath = public_path('stepoil_logo.jpeg');
+                $logoPath = public_path('halco-logo.png');
             @endphp
             <td width="25%">
                 @if(file_exists($logoPath))
                     <img src="data:image/jpeg;base64,{{ base64_encode(file_get_contents($logoPath)) }}"
-                        alt="Step Oil Logo"
+                        alt="Company Logo"
                         style="width: 150px; height: auto; object-fit: contain; solid #ccc;" />
                 @else
                     <p>No logo found</p>
@@ -57,8 +57,8 @@
             </td>
 
             <td width="50%"><B style="font-size:15px">DWM DAILY REPORT NO. {{ $wellinfo->urut }}</B><br>
-                <span style="font-size:10px">PT Step Oiltools, Graha Inti Fauzi 12th Floor <br>
-                Jl. Buncit Raya No. 22 Jakarta 12510 - Indonesia Tel: +62 21 7943352</span>
+                <span style="font-size:10px">BSS - Halliburton, Dusit Thani Complex - 8Th Floor <br>
+                Muroor Rd - Al Nahyan - E25 - Abu Dhabi - United Arab Emirates. Tel: +971 4 303 6666</span>
             </td>
             <td width="25%">
                 @php
@@ -1479,7 +1479,7 @@
             {{ $retorts->rt_cf3_volmuddisc ?? '-' }}
             </td>
             <td width="27.8%" class="bghijau">
-                STEP OILTOOLS ACTIVITIES
+                BSS ACTIVITIES
             </td>
         </tr>
         <tr>
@@ -1516,7 +1516,7 @@
                 <b>Day</b>
             </td>
             <td width="33.7%" colspan="4" class="center">
-                STEP OILTOOLS ENGINEERS
+                BSS ENGINEERS
             </td>
             <td width="19%" colspan="2" class="kanan">
                 <b>Night</b>

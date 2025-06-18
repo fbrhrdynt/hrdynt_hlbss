@@ -87,6 +87,48 @@ class WellinfoController extends Controller
         }
     }
 
+    public function lock($id)
+    {
+        $wellinfo = Wellinfo::findOrFail($id);
+        $wellinfo->lockreport = 'YES';
+        $wellinfo->save();
+    
+        return response()->json([
+            'message' => 'Report has been locked successfully.',
+            'status' => true,
+        ]);
+    }
+
+    public function unlock($id)
+    {
+        Wellinfo::where('id_wellinfo', $id)->update(['lockreport' => 'NO']);
+        return redirect()->back()->with('success', 'Report unlocked successfully!');
+    }
+
+    public function unlockWithCode(Request $request, $id)
+    {
+        \Log::info('Unlock attempt', ['id' => $id, 'input' => $request->all()]);
+        
+        $kodeakses = $request->input('kodeakses');
+        $wellinfo = Wellinfo::findOrFail($id);
+        $project = Project::find($wellinfo->id_project);
+    
+        if (trim($kodeakses) === trim($project->kodeakses)) {
+            $wellinfo->lockreport = 'NO';
+            $wellinfo->save();
+    
+            return response()->json(['message' => 'Unlocked successfully']);
+        }
+    
+        return response()->json(['message' => 'Kode akses salah'], 403);
+    }
+    
+    public function destroy($id)
+    {
+        Wellinfo::findOrFail($id)->delete();
+        return redirect()->back()->with('success', 'Report deleted.');
+    }
+
     public function editFirst($project_id, $wellinfo_id)
     {
         $wellinfo = Wellinfo::findOrFail($wellinfo_id);
@@ -447,48 +489,6 @@ class WellinfoController extends Controller
                 'error' => 'Failed to update Cutting Dryer 2 data. ' . $e->getMessage(),
             ], 500);
         }
-    }
-
-    public function lock($id)
-    {
-        $wellinfo = Wellinfo::findOrFail($id);
-        $wellinfo->lockreport = 'YES';
-        $wellinfo->save();
-    
-        return response()->json([
-            'message' => 'Report has been locked successfully.',
-            'status' => true,
-        ]);
-    }
-
-    public function unlock($id)
-    {
-        Wellinfo::where('id_wellinfo', $id)->update(['lockreport' => 'NO']);
-        return redirect()->back()->with('success', 'Report unlocked successfully!');
-    }
-
-    public function unlockWithCode(Request $request, $id)
-    {
-        \Log::info('Unlock attempt', ['id' => $id, 'input' => $request->all()]);
-        
-        $kodeakses = $request->input('kodeakses');
-        $wellinfo = Wellinfo::findOrFail($id);
-        $project = Project::find($wellinfo->id_project);
-    
-        if (trim($kodeakses) === trim($project->kodeakses)) {
-            $wellinfo->lockreport = 'NO';
-            $wellinfo->save();
-    
-            return response()->json(['message' => 'Unlocked successfully']);
-        }
-    
-        return response()->json(['message' => 'Kode akses salah'], 403);
-    }
-    
-    public function destroy($id)
-    {
-        Wellinfo::findOrFail($id)->delete();
-        return redirect()->back()->with('success', 'Report deleted.');
     }
 
     public function copyLastReportWithProject($projectId, $idWellinfo)

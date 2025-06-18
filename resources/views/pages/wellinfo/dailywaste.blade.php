@@ -60,10 +60,10 @@
                     <br><br>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <!-- 🟢 STEPOILTOOLS ACTIVITIES -->
+                        <!-- 🟢  ACTIVITIES -->
                         <div class="row mb-2">
                             <div class="col col-md-2">
-                                STEPOILTOOLS ACTIVITIES
+                                BSS ACTIVITIES
                             </div>
                             <div class="col col-md-6">
                                 <span style="font-size: small;"><i>* Max 230 Character.</i></span>

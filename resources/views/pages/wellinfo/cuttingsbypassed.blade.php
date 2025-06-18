@@ -7,7 +7,7 @@
         <div class="container mx-auto px-4 sm:px-8">
             <div class="py-8">
                 <div class="flex justify-between items-center mb-4">
-                    <h2 class="text-2xl font-semibold leading-tight" style="color: red;">Cuttings by Passed (to Overboard) - MAINTENANCE</h2>
+                    <h2 class="text-2xl font-semibold leading-tight">Cuttings by Passed (to Overboard)</h2>
                 </div>
 
                 @if(session('success'))
