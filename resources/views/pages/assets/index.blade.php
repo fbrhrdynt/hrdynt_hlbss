@@ -263,7 +263,6 @@ $(document).ready(function () {
         {
             data: 'coc',
             render: function (data) {
-                console.log("📄 COC FILE:", data);
                 return data
                     ? `<button onclick="showPdfModal('${baseUrl}/storage/${data}')" class="text-blue-600">View</button>`
                     : '-';
@@ -615,9 +614,11 @@ function closePmModal() {
 function showPdfModal(pdfUrl) {
     const modal = document.getElementById('modalPdfViewer');
     const iframe = document.getElementById('pdfIframe');
-    iframe.src = pdfUrl;
+    const encodedUrl = encodeURIComponent(pdfUrl);
+    iframe.src = `https://mozilla.github.io/pdf.js/web/viewer.html?file=${encodedUrl}`;
     modal.classList.remove('hidden');
 }
+
 
 //Close PDF COC
 function closePdfModal() {
