@@ -54,7 +54,7 @@ class PmCategoryController extends Controller
         $category = PmCategory::findOrFail($id);
         $category->delete();
     
-        return redirect()->route('pm.index')->with('success', 'Category deleted successfully.');
+        return redirect('/assets-category')->with('success', 'Category deleted successfully.');
     }
     
     public function maintenanceView()
