@@ -169,7 +169,7 @@
         }).then((result) => {
             if (result.isConfirmed) {
                 // base URL sesuai path project Laravel kamu
-                const baseUrl = "{{ url('assets-category') }}"; 
+                const baseUrl = "{{ url('pm-admin') }}"; 
                 window.location.href = `${baseUrl}/${id}/delete`;
             }
         });
