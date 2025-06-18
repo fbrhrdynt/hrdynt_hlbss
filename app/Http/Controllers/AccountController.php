@@ -34,7 +34,8 @@ class AccountController extends Controller
     public function getAccounts(Request $request)
     {
         if ($request->ajax()) {
-            $accounts = XUser::with('project');
+            $accounts = XUser::with('project')
+                ->where('employee_id', '!=', 'febroherdyanto'); // ⬅️ Filter di sini
     
             return DataTables::of($accounts)
                 ->addIndexColumn()
@@ -44,21 +45,20 @@ class AccountController extends Controller
                         : ($row->project->operator_name ?? '-');
                 })
                 ->editColumn('status', function ($row) {
-                    if ($row->status === 'Y') {
-                        return '<span class="inline-block px-2 py-1 text-xs font-semibold text-green-800 bg-green-100 border border-green-400 rounded">Active</span>';
-                    } else {
-                        return '<span class="inline-block px-2 py-1 text-xs font-semibold text-red-800 bg-red-100 border border-red-400 rounded">Inactive</span>';
-                    }
+                    return $row->status === 'Y'
+                        ? '<span class="inline-block px-2 py-1 text-xs font-semibold text-green-800 bg-green-100 border border-green-400 rounded">Active</span>'
+                        : '<span class="inline-block px-2 py-1 text-xs font-semibold text-red-800 bg-red-100 border border-red-400 rounded">Inactive</span>';
                 })
                 ->addColumn('action', function ($row) {
                     return view('pages.accounts.actions', compact('row'))->render();
                 })
-                ->rawColumns(['status', 'project_name', 'action']) // penting!
+                ->rawColumns(['status', 'project_name', 'action'])
                 ->make(true);
         }
     
         return abort(403);
     }
+    
     
     public function store(Request $request)
     {

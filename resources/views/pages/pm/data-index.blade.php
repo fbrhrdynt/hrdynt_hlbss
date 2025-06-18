@@ -14,19 +14,19 @@
                 </div>
 
                 <div class="overflow-x-auto">
-                <table id="datatable" class="min-w-full">
-                    <thead>
-                        <tr class="text-sm leading-normal">
-                            <th>#</th>
-                            <th>Title</th>
-                            <th>Uploader</th>
-                            <th>Type</th>
-                            <th>Size</th>
-                            <th>Uploaded At</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-                </table>
+                    <table id="datatable" class="min-w-full">
+                        <thead>
+                            <tr class="text-sm leading-normal">
+                                <th>#</th>
+                                <th>Title</th>
+                                <th>Uploader</th>
+                                <th>Type</th>
+                                <th>Size</th>
+                                <th>Uploaded At</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                    </table>
 
                     <!-- Modal Add File -->
                     <div id="addFileModal"
@@ -74,10 +74,9 @@
                     </div>
 
                 </div>
-            </div>
+                </div>
         </div>
     </div>
-</div>
 </div>
 </div>
 
