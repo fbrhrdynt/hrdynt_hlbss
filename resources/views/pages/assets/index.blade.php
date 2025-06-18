@@ -263,6 +263,7 @@ $(document).ready(function () {
         {
             data: 'coc',
             render: function (data) {
+                console.log("📄 COC FILE:", data);
                 return data
                     ? `<button onclick="showPdfModal('${baseUrl}/storage/${data}')" class="text-blue-600">View</button>`
                     : '-';
