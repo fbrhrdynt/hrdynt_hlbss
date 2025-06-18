@@ -25,14 +25,24 @@ class AssetList extends Model
     {
         return $this->belongsTo(PmCategory::class, 'id_pm_category');
     }
+
     public function inspectionDetails()
     {
         return $this->hasMany(\App\Models\InspectionDetail::class, 'id_asset_list');
     }
+
     public function pm_details()
     {
         return $this->hasMany(\App\Models\PmDetail::class, 'id_asset_list');
     }
 
+    // Auto delete related inspection details when asset is deleted
+    protected static function boot()
+    {
+        parent::boot();
 
+        static::deleting(function ($asset) {
+            $asset->inspectionDetails()->delete();
+        });
+    }
 }

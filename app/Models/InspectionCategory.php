@@ -16,4 +16,20 @@ class InspectionCategory extends Model
         'name_inspection',
         'notes',
     ];
+
+    // Relasi: Satu kategori memiliki banyak detail
+    public function details()
+    {
+        return $this->hasMany(InspectionDetail::class, 'id_inspection');
+    }
+
+    // Hapus otomatis semua detail saat kategori dihapus
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::deleting(function ($category) {
+            $category->details()->delete();
+        });
+    }
 }
