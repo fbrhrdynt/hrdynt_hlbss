@@ -27,7 +27,7 @@ class PmCategoryController extends Controller
 
         PmCategory::create($request->only('name', 'notes'));
 
-        return redirect()->route('pm.index')->with('success', 'Category created successfully.');
+        return redirect('/assets-category')->with('success', 'Category created successfully.');
     }
 
     public function edit($id)
@@ -46,7 +46,7 @@ class PmCategoryController extends Controller
         $category = PmCategory::findOrFail($id);
         $category->update($request->only('name', 'notes'));
     
-        return redirect()->route('pm.index')->with('success', 'Category updated successfully.');
+        rreturn redirect('/assets-category')->with('success', 'Category updated successfully.');
     }    
 
     public function destroy($id)
