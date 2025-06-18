@@ -1,2 +1,6 @@
 RewriteEngine On
 RewriteRule ^(.*)$ public/$1 [L]
+
+<IfModule mod_mime.c>
+  AddType application/javascript .mjs
+</IfModule>
