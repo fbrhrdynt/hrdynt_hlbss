@@ -683,7 +683,7 @@
                 Feed-in Density (WT In)
             </td>
             <td width="5%" class="kanan">
-                (mwunit)
+                ({{ $details->mwunit ?? '-' }})
             </td>
             <td width="9%" class="center">
             {{ $details['cf1_feedindensity'] ?? '-' }}
@@ -713,7 +713,7 @@
                 Centrate Density (WT Out)
             </td>
             <td width="5%" class="kanan">
-                (mwunit)
+                ({{ $details->mwunit ?? '-' }})
             </td>
             <td width="9%" class="center">
             {{ $details['cf1_centratedens'] ?? '-' }}
@@ -967,6 +967,16 @@
             </td>
         </tr>
         <!-- DAILY WASTE & AVERAGE MOC-->
+        @php
+            function formatSampleTime($time) {
+                if (!$time || !is_numeric($time)) return '-';
+                $str = str_pad($time, 4, '0', STR_PAD_LEFT); // Pastikan 4 digit
+                $jam = substr($str, 0, 2);
+                $menit = substr($str, 2, 2);
+                return "$jam:$menit";
+            }
+        @endphp
+
         <tr>
             <td width="19.5%">
                 Sample Time
@@ -975,19 +985,19 @@
                 
             </td>
             <td width="9.5%" class="center">
-            {{ $retorts['rt_sh_sampletime'] ?? '-' }}
+                {{ formatSampleTime($retorts['rt_sh_sampletime'] ?? null) }}
             </td>
             <td width="9.5%" class="center">
-            {{ $retorts['rt_cdu_sampletime'] ?? '-' }}
+                {{ formatSampleTime($retorts['rt_cdu_sampletime'] ?? null) }}
             </td>
             <td width="9.5%" class="center">
-            {{ $retorts['rt_cf1_sampletime'] ?? '-' }}
+                {{ formatSampleTime($retorts['rt_cf1_sampletime'] ?? null) }}
             </td>
             <td width="9.5%" class="center">
-            {{ $retorts['rt_cf2_sampletime'] ?? '-' }}
+                {{ formatSampleTime($retorts['rt_cf2_sampletime'] ?? null) }}
             </td>
             <td width="9.5%" class="center">
-            {{ $retorts['rt_cf3_sampletime'] ?? '-' }}
+                {{ formatSampleTime($retorts['rt_cf3_sampletime'] ?? null) }}
             </td>
             <td width="27.5%" colspan="2" class="bghijau">
                 Daily Waste & Average MOC
