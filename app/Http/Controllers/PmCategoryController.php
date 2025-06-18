@@ -46,7 +46,7 @@ class PmCategoryController extends Controller
         $category = PmCategory::findOrFail($id);
         $category->update($request->only('name', 'notes'));
     
-        rreturn redirect('/assets-category')->with('success', 'Category updated successfully.');
+        return redirect('/assets-category')->with('success', 'Category updated successfully.');
     }    
 
     public function destroy($id)
