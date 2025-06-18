@@ -614,12 +614,9 @@ function closePmModal() {
 function showPdfModal(pdfUrl) {
     const modal = document.getElementById('modalPdfViewer');
     const iframe = document.getElementById('pdfIframe');
-    const encodedUrl = encodeURIComponent(pdfUrl);
-    iframe.src = `/pdfjs/web/viewer.html?file=${encodedUrl}`;
+    iframe.src = pdfUrl;
     modal.classList.remove('hidden');
 }
-
-
 
 //Close PDF COC
 function closePdfModal() {
