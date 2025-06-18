@@ -263,8 +263,9 @@ $(document).ready(function () {
         {
             data: 'coc',
             render: function (data) {
+                const fullUrl = `${baseUrl}/storage/${data}`;
                 return data
-                    ? `<button onclick="showPdfModal('${baseUrl}/storage/${data}')" class="text-blue-600">View</button>`
+                    ? `<button onclick="showPdfModal('${fullUrl}')" class="text-blue-600">View</button>`
                     : '-';
             }
         },
