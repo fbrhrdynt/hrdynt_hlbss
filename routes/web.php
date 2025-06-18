@@ -126,6 +126,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/{category}/files-data', [PmDataController::class, 'getData'])->name('pm.data.getData');
         Route::get('/{category}/{data}/download', [PmDataController::class, 'download'])->name('pm.data.download')->middleware('auth');
     });
+    
 
     Route::get('/assets-category', [PmCategoryController::class, 'index'])->name('pm.create');
     Route::resource('assets', AssetListController::class);
@@ -146,6 +147,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/preventive-maintenance/data', [PmDetailCategoryController::class, 'getData'])->name('preventive.maintenance.data');
 
     Route::get('/preventive-maintenance', [App\Http\Controllers\PmCategoryController::class, 'maintenanceView'])->name('preventive.maintenance');
+    Route::get('/file/download/{path}', [PmDataController::class, 'downloadFile'])
+        ->where('path', '.*')
+        ->name('pm.data.direct-download');
 
     Route::get('/preventive-data', [PmDetailController::class, 'index'])->name('preventive.data');
     Route::get('/preventive-data/list', [PmDetailController::class, 'getList'])->name('preventive.data.list');

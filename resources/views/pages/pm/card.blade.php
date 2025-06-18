@@ -31,10 +31,10 @@
                                         <span class="font-medium">{{ $file->title }}</span><br>
                                         <span class="text-xs text-gray-500">({{ readableMime($file->file_type) }}, {{ number_format($file->file_size / 1024, 1) }} KB)</span>
                                     </div>
-                                    <a href="{{ asset('storage/' . $file->file_path) }}" target="_blank"
-                                    class="text-blue-600 hover:underline" title="Download {{ $file->title }}">
+                                    <a href="{{ route('pm.data.direct-download', ['path' => $file->file_path]) }}" target="_blank">
                                         <i class="fa-regular fa-download"></i>
                                     </a>
+
                                 </li>
                             @endforeach
                         </ul>

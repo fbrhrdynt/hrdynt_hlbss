@@ -124,4 +124,15 @@ class PmDataController extends Controller
         }
     }
     
+    public function downloadFile($path)
+    {
+        $fullPath = storage_path('app/public/' . $path);
+    
+        if (!file_exists($fullPath)) {
+            abort(404);
+        }
+    
+        return response()->download($fullPath);
+    }
+    
 }
