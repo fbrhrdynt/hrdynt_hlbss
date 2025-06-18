@@ -615,9 +615,10 @@ function showPdfModal(pdfUrl) {
     const modal = document.getElementById('modalPdfViewer');
     const iframe = document.getElementById('pdfIframe');
     const encodedUrl = encodeURIComponent(pdfUrl);
-    iframe.src = `https://mozilla.github.io/pdf.js/web/viewer.html?file=${encodedUrl}`;
+    iframe.src = `/pdfjs/web/viewer.html?file=${encodedUrl}`;
     modal.classList.remove('hidden');
 }
+
 
 
 //Close PDF COC
