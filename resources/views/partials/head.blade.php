@@ -1,12 +1,9 @@
 <!DOCTYPE html><html lang="en" class="v2fLMH8w3xgUEQcl63H9"><head>
     <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Get started with a premium admin dashboard interface built with Tailwind CSS and Flowbite featuring over 50 example pages of charts, calendars, kanban boards, dashboards, CRUD pages, mailing systems, and more.">
-<meta name="author" content="Themesberg">
-<meta name="generator" content="Hugo 0.123.8">
-
-
-<link rel="canonical" href="https://flowbite.com/application-ui/demo/homepages/e-commerce/">
+<meta name="description" content="FOTrack (Field Operation Track System) adalah dashboard operasional berbasis web untuk monitoring lapangan secara real-time, dilengkapi dengan grafik, laporan harian, kontrol data retort, dan manajemen proyek.">
+<meta name="author" content="FOTrack Development Team">
+<meta name="generator" content="Laravel {{ Illuminate\Foundation\Application::VERSION }}">
 
 
 
@@ -17,14 +14,18 @@
 <link rel="stylesheet" href="https://www.unpkg.com/flowbite-datepicker@1.3.2/dist/css/datepicker.min.css">
 <link rel="stylesheet" href="https://flowbite.com/application-ui/demo/app.css">
 
-<link rel="apple-touch-icon" sizes="180x180" href="https://flowbite.com/application-ui/demo/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="https://flowbite.com/application-ui/demo/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="https://flowbite.com/application-ui/demo/favicon-16x16.png">
-<link rel="icon" type="image/png" href="https://flowbite.com/application-ui/demo/favicon.ico">
-<link rel="manifest" href="https://flowbite.com/application-ui/demo/site.webmanifest">
-<link rel="mask-icon" href="https://flowbite.com/application-ui/demo/safari-pinned-tab.svg" color="#5bbad5">
 <meta name="msapplication-TileColor" content="#ffffff">
+<!-- Favicon utama -->
+<link rel="icon" type="image/png" sizes="32x32" href="{{ asset('isi/icons_fotrack/centrifuge.png') }}">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ asset('isi/icons_fotrack/centrifuge.png') }}">
+
+<!-- Apple touch icon (untuk iOS homescreen) -->
+<link rel="apple-touch-icon" href="{{ asset('isi/icons_fotrack/centrifuge.png') }}">
+
+<!-- Manifest dan theme-color (opsional) -->
+<link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#ffffff">
+
 
 
 <script>
