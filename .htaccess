@@ -1,2 +1,11 @@
+Options +FollowSymLinks
 RewriteEngine On
-RewriteRule ^(.*)$ public/$1 [L]
+
+# Izinkan akses storage
+RewriteRule ^storage/(.*)$ storage/$1 [L]
+
+# (Opsional) Jangan block file .pdf
+<FilesMatch "\.(pdf)$">
+    Order allow,deny
+    Allow from all
+</FilesMatch>

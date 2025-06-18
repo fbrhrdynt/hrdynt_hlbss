@@ -44,7 +44,7 @@
     <table width="100%">
         <tr class="center">
             @php
-                $logoPath = public_path('halco-logo.png');
+                $logoPath = public_path('baroid.jpeg');
             @endphp
             <td width="25%">
                 @if(file_exists($logoPath))
