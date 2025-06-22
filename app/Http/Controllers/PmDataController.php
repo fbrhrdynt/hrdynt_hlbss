@@ -63,9 +63,9 @@ class PmDataController extends Controller
             })
             ->addColumn('action', function($row) use ($categoryId) {
                 return '
-                    <button onclick="confirmDelete('.$categoryId.', '.$row->id.')" class="text-red-600 hover:underline">Delete</button>
+                    <button onclick="confirmDelete('.$categoryId.', '.$row->id.', \''.addslashes($row->title).'\')" class="text-red-600 hover:underline">Delete</button>
                 ';
-            })
+            })            
             ->addColumn('file_type', function($row) {
                 return match ($row->file_type) {
                     'application/vnd.openxmlformats-officedocument.presentationml.presentation' => 'application/pptx',
@@ -138,8 +138,8 @@ class PmDataController extends Controller
         $data = PmData::where('category_id', $categoryId)->findOrFail($fileId);
     
         try {
-            Storage::disk('public')->delete($data->file_path);
-            $data->delete();
+            Storage::disk('public')->delete($data->file_path); // <-- ini sudah menghapus file
+            $data->delete(); // hapus record dari database
     
             return response()->json([
                 'message' => 'File has been successfully deleted.'
@@ -150,5 +150,6 @@ class PmDataController extends Controller
             ], 500);
         }
     }
+    
     
 }

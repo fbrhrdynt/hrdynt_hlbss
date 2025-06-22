@@ -170,6 +170,9 @@ function confirmDelete(categoryId, fileId, title) {
             $.ajax({
                 url: `/pm-admin/${categoryId}/${fileId}/delete`,
                 type: 'DELETE',
+                data: {
+                    _token: $('meta[name="csrf-token"]').attr('content') // <--- DITAMBAHKAN INI
+                },
                 success: function (res) {
                     Swal.fire('Deleted!', res.message, 'success');
                     table.ajax.reload(null, false);
@@ -181,6 +184,7 @@ function confirmDelete(categoryId, fileId, title) {
         }
     });
 }
+
 
 
 </script>
