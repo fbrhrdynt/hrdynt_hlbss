@@ -395,6 +395,8 @@ function showInspectionModal(assetId) {
             if (detail && detail.cert) {
                 const fileName = detail.cert.split('/').pop();
 
+                const encodedCert = btoa(detail.cert);
+
                 info.innerHTML = `
                     <div class="text-sm text-left mb-2">
                         <div><strong>Inspection Date:</strong> ${inspectionDate}</div>
@@ -402,11 +404,11 @@ function showInspectionModal(assetId) {
                         <div><strong>Cert:</strong> ${fileName}</div>
                     </div>
                     <div class="flex gap-3 text-center">
-                        <button onclick="toggleInspectionPdf(this, '${baseUrl}/view-file/${btoa(detail.cert)}')" class="btn-view">View Cert</button>
-
+                        <button onclick="toggleInspectionPdf(this, '${baseUrl}/view-file/${encodedCert}')" class="btn-view">View Cert</button>
                         <button onclick='editInspection(${JSON.stringify(detail)})' class="btn-update">Update Inspection Record</button>
                     </div>
                 `;
+
             } else {
                 info.innerHTML = `
                     <div class="text-sm text-left mb-2">
@@ -492,21 +494,23 @@ function toggleInspectionPdf(button, pdfUrl) {
     const wrapper = document.getElementById('inspectionPdfViewerWrapper');
     const iframe = document.getElementById('inspectionPdfViewer');
 
-    // Jika wrapper sedang tampil, maka sembunyikan
+    if (!wrapper || !iframe) {
+        console.warn("Missing PDF viewer elements in DOM.");
+        return;
+    }
+
     if (!wrapper.classList.contains('hidden')) {
         wrapper.classList.add('hidden');
         iframe.src = '';
         button.textContent = 'View Cert';
     } else {
-        // Jika wrapper belum tampil, maka tampilkan dan set PDF
-        iframe.src = `${baseUrl}/view-file/${btoa(detail.cert)}`;
+        iframe.src = pdfUrl;
         wrapper.classList.remove('hidden');
         button.textContent = 'Hide Cert';
-
-        // Scroll agar PDF terlihat
         wrapper.scrollIntoView({ behavior: 'smooth' });
     }
 }
+
 
 function formatDateToLong(dateStr) {
     if (!dateStr || dateStr === '-') return '-';
