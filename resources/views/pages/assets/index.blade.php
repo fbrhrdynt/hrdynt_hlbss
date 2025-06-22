@@ -402,8 +402,8 @@ function showInspectionModal(assetId) {
                         <div><strong>Cert:</strong> ${fileName}</div>
                     </div>
                     <div class="flex gap-3 text-center">
-                        <button onclick="toggleInspectionPdf(this, '${baseUrl}/storage/${detail.cert}')" class="btn-view">View Cert</button>
-                        
+                        <button onclick="toggleInspectionPdf(this, '${baseUrl}/view-file/${btoa(detail.cert)}')" class="btn-view">View Cert</button>
+
                         <button onclick='editInspection(${JSON.stringify(detail)})' class="btn-update">Update Inspection Record</button>
                     </div>
                 `;
@@ -499,7 +499,7 @@ function toggleInspectionPdf(button, pdfUrl) {
         button.textContent = 'View Cert';
     } else {
         // Jika wrapper belum tampil, maka tampilkan dan set PDF
-        iframe.src = pdfUrl;
+        iframe.src = `${baseUrl}/view-file/${btoa(detail.cert)}`;
         wrapper.classList.remove('hidden');
         button.textContent = 'Hide Cert';
 
