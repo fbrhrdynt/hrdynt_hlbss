@@ -23,7 +23,7 @@
             <div class="py-8">
                 <div class="flex justify-between items-center mb-4">
                     <h1 class="text-2xl font-semibold leading-tight">Manage Accounts</h1>
-                    <button id="createAccountButton" data-modal-target="addAccountModal" data-modal-toggle="addAccountModal" type="button" class="custom-btn-submit">
+                    <button id="openModalBtn" type="button" class="custom-btn-submit">
                         <i class="fa-solid fa-plus"></i> Add New Account
                     </button>
                 </div>
@@ -75,36 +75,6 @@
             ]
         });
 
-        const form = document.getElementById("addAccountForm");
-        form.addEventListener("submit", function (e) {
-            e.preventDefault();
-
-            const formData = new FormData(form);
-            const submitBtn = form.querySelector("button[type='submit']");
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
-
-            fetch(form.action, {
-                method: "POST",
-                body: formData
-            })
-            .then(res => res.json())
-            .then(data => {
-                if (!data.success) throw new Error(data.message);
-                form.reset();
-                document.querySelector('[data-modal-toggle="addAccountModal"]').click();
-                showAlert(data.message || "Account has been added successfully.", 'green');
-                table.ajax.reload();
-            })
-            .catch(err => {
-                console.error(err);
-                showAlert(err.message || "Failed to add account.", 'red');
-            })
-            .finally(() => {
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = '<i class="fa-solid fa-save"></i> &nbsp; Save Account';
-            });
-        });
     });
 
     function confirmDelete(id) {
@@ -165,37 +135,63 @@
         cancelButtonColor: '#aaa',
         confirmButtonText: `Yes, ${action.toLowerCase()} it!`,
         reverseButtons: true
-    }).then((result) => {
-        if (result.isConfirmed) {
-            fetch(`{{ url('accounts') }}/${userId}/toggle-status`, {
-                method: 'PUT',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
-                },
-            })
-            .then(res => res.json())
-            .then(data => {
-                Swal.fire({
-                    icon: 'success',
-                    title: 'Success',
-                    text: data.message || `${action} successful`
+        }).then((result) => {
+            if (result.isConfirmed) {
+                fetch(`{{ url('accounts') }}/${userId}/toggle-status`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+                    },
+                })
+                .then(res => res.json())
+                .then(data => {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Success',
+                        text: data.message || `${action} successful`
+                    });
+                    $('#datatable').DataTable().ajax.reload(null, false);
+                })
+                .catch(() => {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: 'Something went wrong.'
+                    });
                 });
-                $('#datatable').DataTable().ajax.reload(null, false);
-            })
-            .catch(() => {
-                Swal.fire({
-                    icon: 'error',
-                    title: 'Error',
-                    text: 'Something went wrong.'
-                });
-            });
-        }
+            }
     });
 }
-
-
 </script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const modal = document.getElementById("addAccountModal");
+        const openBtn = document.getElementById("openModalBtn");
+        const closeBtn = document.getElementById("closeModalBtn");
 
+        modal.style.display = ''; // hapus inline style ketika JS sudah siap
+
+        openBtn.addEventListener("click", () => {
+            modal.classList.remove("hidden");
+        });
+
+        closeBtn.addEventListener("click", () => {
+            modal.classList.add("hidden");
+        });
+
+        window.addEventListener("click", (e) => {
+            if (e.target === modal) {
+                modal.classList.add("hidden");
+            }
+        });
+    });
+
+    function closeModal() {
+        document.getElementById("addProjectModal").classList.add("hidden");
+        document.getElementById("addProjectForm").reset();
+        const preview = document.getElementById('logo-preview');
+        if (preview) preview.classList.add('hidden');
+    }
 </script>
 

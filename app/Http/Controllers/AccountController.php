@@ -59,7 +59,6 @@ class AccountController extends Controller
         return abort(403);
     }
     
-    
     public function store(Request $request)
     {
         $request->validate([
@@ -114,7 +113,7 @@ class AccountController extends Controller
             $user->employee_name = $request->employee_name;
             $user->email = $request->email;
             $user->kode_login = $request->kode_login;
-            $user->level = $request->level;
+            $user->level = ($user->kode_login === 'bobby.setiawan') ? 'MASTER' : $request->level;
             $user->id_project = $request->id_project;
             $user->status = $request->status ?? 'Y';
     

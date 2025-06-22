@@ -3,27 +3,13 @@
 @endphp
 
 <!-- Add Account Modal -->
-<div id="addAccountModal"
-     tabindex="-1"
-     aria-hidden="true"
-     class="_LPVUrp9Uina5fcERqWC TYmpscr1PwuC1dpYXDpM ZjE1E_5ejL_PlLNIq3MM uQByIGHtHssL9HoPQXR4 Jq3rRDG6Hsr3eAZ0KJeH _SmdlCf6eUKB_V9S5IDj _dZO1Z7EjPZTzv7NappG D5X3kHheOzrTNzgpkKYX t6gkcSf0Bt4MLItXvDJ_ Q_jg_EPdNf9eDMn1mLI2 Nm7xMnguzOx6J5Ao7yCU _lTTGxW9MVI40FyDCtmr LQrvJzHhtGuotyv_EF_N k6hbvxXxe_du942IR0vX fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center">
-
-    <div class="ahOqFrhzLjivRe8a1kX_ D5X3kHheOzrTNzgpkKYX t6gkcSf0Bt4MLItXvDJ_ M1YFStHQ2scEHZzvz7XX _wYiJGbRZyFZeCc8y7Sf">
-        <div class="ahOqFrhzLjivRe8a1kX_ mveJTCIb2WII7J4sY22F _Ybd3WwuTVljUT4vEaM3 _wYiJGbRZyFZeCc8y7Sf mngKhi_Rv06PF57lblDI _1jTZ8KXRZul60S6czNi _aDtgllJkTzUlILozHgX">
-            <div class="hD0sTTDgbxakubcHVW2X YRrCJSr_j5nopfm4duUc Q_jg_EPdNf9eDMn1mLI2 sJNGKHxFYdN5Nzml5J2j zQeL_bQRwh9WGEnvS5ug N4SFnsqiVKm1oFHmSTyG">
-                <h3 class="y0nOgdpiqOUaFDbjAxwD yM_AorRf2jSON3pDsdrz __9sbu0yrzdhGIkLWNXl OyABRrnTV_kvHV7dJ0uE">Add New Account</h3>
-                <button type="button"
-                        class="zjZIaeYZzHaaBqxD5KzF _k0lTW0vvzboctTxDi2R Q_jg_EPdNf9eDMn1mLI2 mveJTCIb2WII7J4sY22F mW4LfSTbez3WHPeTDguY Z4DH5a4vmjReSFRBpPgz c8dCx6gnV43hTOLV6ks5 _JmTNv5EiHqK2A1jcQSf _7KA5gD55t2lxf9Jkj20 ZnBoTVi7VOJdCLSSU62n RzANcaqunVvlLrO6_tal dMTOiA3mf3FTjlHu6DqW"
-                        data-modal-toggle="addAccountModal">
-                    <svg class="rxe6apEJoEk8r75xaVNG ADSeKHR1DvUUA48Chci_" xmlns="http://www.w3.org/2000/svg" width="24"
-                         height="24" fill="none" viewBox="0 0 24 24">
-                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                              d="M6 18 17.94 6M18 18 6.06 6"></path>
-                    </svg>
-                    <span class="_DVAfiyo21kM68EUVzEQ">Close modal</span>
-                </button>
-            </div>
-
+<div id="addAccountModal" style="display:none;" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center">
+    <div class="bg-white rounded-lg shadow-lg w-full max-w-xl mx-auto p-6 relative">
+        <!-- Header -->
+        <div class="flex justify-between items-center border-b pb-2 mb-4">
+            <h3 class="text-xl font-semibold">Add New Account</h3>
+            <button id="closeModalBtn" class="text-gray-600 hover:text-red-600 text-2xl leading-none">&times;</button>
+        </div>
             <form id="addAccountForm" method="POST" action="{{ route('accounts.store') }}">
                 @csrf
                 <div class="hD0sTTDgbxakubcHVW2X xCPtuxM4_gihvpPwv9bX iHPddplqYvrN6qWgvntn AqVNvLG_H6VHhym2yKMp">
@@ -49,6 +35,9 @@
                     <div>
                         <label for="kode_login" class="TR_P65x9ie7j6uxFo_Cs _Vb9igHms0hI1PQcvp_S">Username</label>
                         <input type="text" name="kode_login" id="kode_login" class="custom-input" required>
+                        <small id="usernameFeedback" class="text-sm mt-1 block text-gray-500">
+                            Checking username availability...
+                        </small>
                     </div>
 
                     <div>
@@ -109,20 +98,91 @@
                 </div>
 
                 <div class="Q_jg_EPdNf9eDMn1mLI2 UYOSZJ1_pv3B5nt1ujCP rvdRhGyExrNYTA6euxsF SQf297smyJVNzzOO3iQL xr7CqaTHxTvDOrwAH2SW">
-                    <button type="submit"
+                    <button type="submit" id="submitButton"
                             class="_k0lTW0vvzboctTxDi2R t6gkcSf0Bt4MLItXvDJ_ Q_jg_EPdNf9eDMn1mLI2 Nm7xMnguzOx6J5Ao7yCU custom-btn-submit">
                         <i class="fa-solid fa-save"></i> &nbsp; Add Account
                     </button>
 
-                    <button data-modal-hide="addAccountModal" type="button"
-                            class="_k0lTW0vvzboctTxDi2R t6gkcSf0Bt4MLItXvDJ_ Q_jg_EPdNf9eDMn1mLI2 Nm7xMnguzOx6J5Ao7yCU bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold px-4 py-2 rounded-lg w-full">
+                    <button type="button" class="custom-btn-cancel" onclick="closeModal()">
                         Cancel
                     </button>
                 </div>
             </form>
-        </div>
     </div>
 </div>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const usernameInput = document.getElementById('kode_login');
+    const feedback = document.getElementById('usernameFeedback');
+    const submitBtn = document.getElementById('submitButton');
+    let timeout = null;
+
+    function setButtonState(disabled) {
+        submitBtn.disabled = disabled;
+        submitBtn.classList.toggle('opacity-50', disabled);
+        submitBtn.classList.toggle('cursor-not-allowed', disabled);
+    }
+
+    usernameInput.addEventListener('input', function () {
+        clearTimeout(timeout);
+
+        const username = this.value.trim();
+        feedback.classList.remove('text-green-600', 'text-red-500');
+        feedback.textContent = 'Checking username availability...';
+        feedback.classList.add('text-gray-500');
+        setButtonState(true); // disable sementara
+
+        if (username.length < 3) {
+            feedback.textContent = 'Username too short';
+            feedback.classList.remove('text-gray-500');
+            feedback.classList.add('text-red-500');
+            setButtonState(true);
+            return;
+        }
+
+        timeout = setTimeout(() => {
+            fetch(`{{ route('accounts.checkUsername') }}?kode_login=${username}`)
+                .then(response => response.json())
+                .then(data => {
+                    feedback.classList.remove('text-gray-500');
+                    if (data.exists) {
+                        feedback.textContent = '❌ Username already taken';
+                        feedback.classList.add('text-red-500');
+                        usernameInput.classList.add('border-red-500');
+                        usernameInput.classList.remove('border-green-500');
+                        setButtonState(true);
+                    } else {
+                        feedback.textContent = '✅ Username available';
+                        feedback.classList.add('text-green-600');
+                        usernameInput.classList.add('border-green-500');
+                        usernameInput.classList.remove('border-red-500');
+                        setButtonState(false);
+                    }
+                })
+                .catch(() => {
+                    feedback.textContent = '⚠️ Error checking username';
+                    feedback.classList.add('text-red-500');
+                    setButtonState(true);
+                });
+        }, 500); // debounce
+    });
+});
+
+function closeModal() {
+    const modal = document.getElementById("addAccountModal");
+    modal.classList.add("hidden"); // sembunyikan modal
+    modal.style.display = "none";  // pastikan juga dihilangkan
+    document.getElementById("addAccountForm").reset();
+
+    // Reset styling & feedback
+    document.getElementById('usernameFeedback').textContent = '';
+    document.getElementById('kode_login').classList.remove('border-red-500', 'border-green-500');
+    document.getElementById('pass_login').classList.remove('border-red-500', 'border-green-500');
+    document.getElementById('confirm_password').classList.remove('border-red-500', 'border-green-500');
+}
+
+</script>
+
 
 <script>
     function togglePassword(fieldId) {
@@ -231,6 +291,7 @@
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 <script>
+
 document.getElementById('addAccountForm').addEventListener('submit', function (e) {
     e.preventDefault();
 

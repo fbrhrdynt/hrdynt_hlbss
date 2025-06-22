@@ -1,30 +1,18 @@
 @extends('layouts.app')
 @section('title', 'Projects | FOTrack')
 @section('content')
-@if(session('success'))
-<script>
-    document.addEventListener("DOMContentLoaded", function () {
-        const message = @json(session('success'));
-        const alertBox = document.createElement('div');
-        alertBox.className = 'fixed top-5 right-5 z-50 px-4 py-3 bg-green-100 border border-green-400 text-green-700 rounded shadow';
-        alertBox.innerHTML = `<strong>Success:</strong> ${message}`;
-        document.body.appendChild(alertBox);
-        setTimeout(() => alertBox.remove(), 6000);
-    });
-</script>
-@endif
 
 <div class="xCPtuxM4_gihvpPwv9bX t6gkcSf0Bt4MLItXvDJ_ Nu4HUn5EQpnNJ1itNkrd iHPddplqYvrN6qWgvntn AqVNvLG_H6VHhym2yKMp">
 <div class="NM7Z1HBVjN_86WhEcXan mveJTCIb2WII7J4sY22F pXhVRBC8yaUNllmIWxln qUWbS_LTZujDB4XCd11V _Ybd3WwuTVljUT4vEaM3 IvHclGgvMLtYg_ow0uba fzhbbDQ686T8arwvi_bJ _fGhMnSfYmaGrv7DvZ00 _1jTZ8KXRZul60S6czNi">
 <div class="container mx-auto px-4 sm:px-8">
 
-
-
     <div class="py-8">
         <div class="flex justify-between items-center mb-4">
             <h1 class="text-2xl font-semibold leading-tight">Manage Projects</h1>
-            <button id="createProductButton" data-modal-target="addProjectModal" data-modal-toggle="addProjectModal" type="button" class="custom-btn-submit"><i class="fa-solid fa-plus"></i> Add New Project
+            <button id="openModalBtn" type="button" class="custom-btn-submit">
+                <i class="fa-solid fa-plus"></i> Add New Project
             </button>
+
         </div>
         <div class="overflow-x-auto">
             <table id="datatable" class="table-auto w-full border-collapse border border-gray-300">
@@ -56,50 +44,40 @@
 @endsection
 
 <!-- Add Project Modal -->
-<div id="addProjectModal"
-     tabindex="-1"
-     aria-hidden="true"
-     class="_LPVUrp9Uina5fcERqWC TYmpscr1PwuC1dpYXDpM ZjE1E_5ejL_PlLNIq3MM uQByIGHtHssL9HoPQXR4 Jq3rRDG6Hsr3eAZ0KJeH _SmdlCf6eUKB_V9S5IDj _dZO1Z7EjPZTzv7NappG D5X3kHheOzrTNzgpkKYX t6gkcSf0Bt4MLItXvDJ_ Q_jg_EPdNf9eDMn1mLI2 Nm7xMnguzOx6J5Ao7yCU _lTTGxW9MVI40FyDCtmr LQrvJzHhtGuotyv_EF_N k6hbvxXxe_du942IR0vX fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center">
-
-  <div class="ahOqFrhzLjivRe8a1kX_ D5X3kHheOzrTNzgpkKYX t6gkcSf0Bt4MLItXvDJ_ M1YFStHQ2scEHZzvz7XX _wYiJGbRZyFZeCc8y7Sf">
-    <!-- Modal content -->
-    <div class="ahOqFrhzLjivRe8a1kX_ mveJTCIb2WII7J4sY22F _Ybd3WwuTVljUT4vEaM3 _wYiJGbRZyFZeCc8y7Sf mngKhi_Rv06PF57lblDI _1jTZ8KXRZul60S6czNi _aDtgllJkTzUlILozHgX">
-      <!-- Modal header -->
-      <div class="hD0sTTDgbxakubcHVW2X YRrCJSr_j5nopfm4duUc Q_jg_EPdNf9eDMn1mLI2 sJNGKHxFYdN5Nzml5J2j zQeL_bQRwh9WGEnvS5ug N4SFnsqiVKm1oFHmSTyG">
-        <h3 class="y0nOgdpiqOUaFDbjAxwD yM_AorRf2jSON3pDsdrz __9sbu0yrzdhGIkLWNXl OyABRrnTV_kvHV7dJ0uE">Add New Project</h3>
-        <button type="button" class="zjZIaeYZzHaaBqxD5KzF _k0lTW0vvzboctTxDi2R Q_jg_EPdNf9eDMn1mLI2 mveJTCIb2WII7J4sY22F mW4LfSTbez3WHPeTDguY Z4DH5a4vmjReSFRBpPgz c8dCx6gnV43hTOLV6ks5 _JmTNv5EiHqK2A1jcQSf _7KA5gD55t2lxf9Jkj20 ZnBoTVi7VOJdCLSSU62n RzANcaqunVvlLrO6_tal dMTOiA3mf3FTjlHu6DqW" data-modal-toggle="addProjectModal">
-          <svg class="rxe6apEJoEk8r75xaVNG ADSeKHR1DvUUA48Chci_" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 17.94 6M18 18 6.06 6"></path>
-          </svg>
-          <span class="_DVAfiyo21kM68EUVzEQ">Close modal</span>
-        </button>
-      </div>
+<!-- Modal Manual Tanpa Flowbite -->
+<div id="addProjectModal" style="display:none;" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center">
+    <div class="bg-white rounded-lg shadow-lg w-full max-w-xl mx-auto p-6 relative">
+        <!-- Header -->
+        <div class="flex justify-between items-center border-b pb-2 mb-4">
+            <h3 class="text-xl font-semibold">Add New Project</h3>
+            <button id="closeModalBtn" class="text-gray-600 hover:text-red-600 text-2xl leading-none">&times;</button>
+        </div>
         <form id="addProjectForm" method="POST" enctype="multipart/form-data" action="{{ route('projects.store') }}">
             @csrf
             <div class="hD0sTTDgbxakubcHVW2X xCPtuxM4_gihvpPwv9bX iHPddplqYvrN6qWgvntn AqVNvLG_H6VHhym2yKMp">
                 <div>
                 <label for="contract" class="TR_P65x9ie7j6uxFo_Cs _Vb9igHms0hI1PQcvp_S c8dCx6gnV43hTOLV6ks5 ezMFUVl744lvw6ht0lFe __9sbu0yrzdhGIkLWNXl OyABRrnTV_kvHV7dJ0uE">Contract</label>
-                <input type="text" name="contract" id="contract" class="_Vb9igHms0hI1PQcvp_S t6gkcSf0Bt4MLItXvDJ_ mveJTCIb2WII7J4sY22F pXhVRBC8yaUNllmIWxln vpDN1VEJLu5FmLkr5WCk jtAJHOc7mn7b4IKRO59D olxDi3yL6f0gpdsOFDhx c8dCx6gnV43hTOLV6ks5 __9sbu0yrzdhGIkLWNXl g_BHforHBdFj0wG489Gm IBMq7Y_ATQyy_WCDKR_v Mmx5lX7HVdrWCgh3EpTP jqg6J89cvxmDiFpnV56r OyABRrnTV_kvHV7dJ0uE B6xjPKbspU6m_EWVKPv2 q6szSHqGtBufkToFe_s5 KpCMWe32PQyrSFbZVput" placeholder="Contract" required>
+                <input type="text" name="contract" id="contract" class="custom-input" placeholder="Contract" required>
                 </div>
 
                 <div>
                 <label for="operator_name" class="TR_P65x9ie7j6uxFo_Cs _Vb9igHms0hI1PQcvp_S c8dCx6gnV43hTOLV6ks5 ezMFUVl744lvw6ht0lFe __9sbu0yrzdhGIkLWNXl OyABRrnTV_kvHV7dJ0uE">Operator Name</label>
-                <input type="text" name="operator_name" id="operator_name" class="_Vb9igHms0hI1PQcvp_S t6gkcSf0Bt4MLItXvDJ_ mveJTCIb2WII7J4sY22F pXhVRBC8yaUNllmIWxln vpDN1VEJLu5FmLkr5WCk jtAJHOc7mn7b4IKRO59D olxDi3yL6f0gpdsOFDhx c8dCx6gnV43hTOLV6ks5 __9sbu0yrzdhGIkLWNXl g_BHforHBdFj0wG489Gm IBMq7Y_ATQyy_WCDKR_v Mmx5lX7HVdrWCgh3EpTP jqg6J89cvxmDiFpnV56r OyABRrnTV_kvHV7dJ0uE B6xjPKbspU6m_EWVKPv2 q6szSHqGtBufkToFe_s5 KpCMWe32PQyrSFbZVput" placeholder="Operator Name" required>
+                <input type="text" name="operator_name" id="operator_name" class="custom-input" placeholder="Operator Name" required>
                 </div>
 
                 <div>
                 <label for="drillingrig" class="TR_P65x9ie7j6uxFo_Cs _Vb9igHms0hI1PQcvp_S c8dCx6gnV43hTOLV6ks5 ezMFUVl744lvw6ht0lFe __9sbu0yrzdhGIkLWNXl OyABRrnTV_kvHV7dJ0uE">Drilling Rig</label>
-                <input type="text" name="drillingrig" id="drillingrig" class="_Vb9igHms0hI1PQcvp_S t6gkcSf0Bt4MLItXvDJ_ mveJTCIb2WII7J4sY22F pXhVRBC8yaUNllmIWxln vpDN1VEJLu5FmLkr5WCk jtAJHOc7mn7b4IKRO59D olxDi3yL6f0gpdsOFDhx c8dCx6gnV43hTOLV6ks5 __9sbu0yrzdhGIkLWNXl g_BHforHBdFj0wG489Gm IBMq7Y_ATQyy_WCDKR_v Mmx5lX7HVdrWCgh3EpTP jqg6J89cvxmDiFpnV56r OyABRrnTV_kvHV7dJ0uE B6xjPKbspU6m_EWVKPv2 q6szSHqGtBufkToFe_s5 KpCMWe32PQyrSFbZVput" placeholder="Drilling Rig" required>
+                <input type="text" name="drillingrig" id="drillingrig" class="custom-input" placeholder="Drilling Rig" required>
                 </div>
 
                 <div>
                 <label for="wellname" class="TR_P65x9ie7j6uxFo_Cs _Vb9igHms0hI1PQcvp_S c8dCx6gnV43hTOLV6ks5 ezMFUVl744lvw6ht0lFe __9sbu0yrzdhGIkLWNXl OyABRrnTV_kvHV7dJ0uE">Well Name</label>
-                <input type="text" name="wellname" id="wellname" class="_Vb9igHms0hI1PQcvp_S t6gkcSf0Bt4MLItXvDJ_ mveJTCIb2WII7J4sY22F pXhVRBC8yaUNllmIWxln vpDN1VEJLu5FmLkr5WCk jtAJHOc7mn7b4IKRO59D olxDi3yL6f0gpdsOFDhx c8dCx6gnV43hTOLV6ks5 __9sbu0yrzdhGIkLWNXl g_BHforHBdFj0wG489Gm IBMq7Y_ATQyy_WCDKR_v Mmx5lX7HVdrWCgh3EpTP jqg6J89cvxmDiFpnV56r OyABRrnTV_kvHV7dJ0uE B6xjPKbspU6m_EWVKPv2 q6szSHqGtBufkToFe_s5 KpCMWe32PQyrSFbZVput" placeholder="Well Name" required>
+                <input type="text" name="wellname" id="wellname" class="custom-input" placeholder="Well Name" required>
                 </div>
 
                 <div>
                 <label for="kodeakses" class="TR_P65x9ie7j6uxFo_Cs _Vb9igHms0hI1PQcvp_S c8dCx6gnV43hTOLV6ks5 ezMFUVl744lvw6ht0lFe __9sbu0yrzdhGIkLWNXl OyABRrnTV_kvHV7dJ0uE">Access Code</label>
-                <input type="text" name="kodeakses" id="kodeakses" value="{{ rand(10000,99999) }}" readonly class="_Vb9igHms0hI1PQcvp_S t6gkcSf0Bt4MLItXvDJ_ mveJTCIb2WII7J4sY22F pXhVRBC8yaUNllmIWxln vpDN1VEJLu5FmLkr5WCk jtAJHOc7mn7b4IKRO59D olxDi3yL6f0gpdsOFDhx c8dCx6gnV43hTOLV6ks5 __9sbu0yrzdhGIkLWNXl g_BHforHBdFj0wG489Gm IBMq7Y_ATQyy_WCDKR_v Mmx5lX7HVdrWCgh3EpTP jqg6J89cvxmDiFpnV56r OyABRrnTV_kvHV7dJ0uE B6xjPKbspU6m_EWVKPv2 q6szSHqGtBufkToFe_s5 KpCMWe32PQyrSFbZVput" placeholder="Access Code">
+                <input type="text" name="kodeakses" id="kodeakses" value="{{ rand(10000,99999) }}" readonly class="custom-input" placeholder="Access Code">
                 </div>
 
                 <div class="wwofGIyK_H_z3Xjelq8G">
@@ -130,16 +108,14 @@
                 <button type="submit" class="_k0lTW0vvzboctTxDi2R t6gkcSf0Bt4MLItXvDJ_ Q_jg_EPdNf9eDMn1mLI2 Nm7xMnguzOx6J5Ao7yCU custom-btn-submit"><i class="fa-solid fa-save"></i> &nbsp; Save Project
                 </button>
 
-                <button data-modal-hide="addProjectModal" onclick="resetForm()"
-                        type="button"
-                        class="_k0lTW0vvzboctTxDi2R t6gkcSf0Bt4MLItXvDJ_ Q_jg_EPdNf9eDMn1mLI2 Nm7xMnguzOx6J5Ao7yCU bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold px-4 py-2 rounded-lg w-full">
+                <button onclick="closeModal() return false;" type="button"
+                        class="custom-btn-cancel">
                     Cancel
                 </button>
 
-            </div>
-            </form>
 
-    </div>
+            </div>
+        </form>
   </div>
 </div>
 
@@ -151,6 +127,38 @@
             'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
         }
     });
+    console.log('Modal state:', document.getElementById('addProjectModal').classList);
+
+</script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const modal = document.getElementById("addProjectModal");
+        const openBtn = document.getElementById("openModalBtn");
+        const closeBtn = document.getElementById("closeModalBtn");
+
+        modal.style.display = ''; // hapus inline style ketika JS sudah siap
+
+        openBtn.addEventListener("click", () => {
+            modal.classList.remove("hidden");
+        });
+
+        closeBtn.addEventListener("click", () => {
+            modal.classList.add("hidden");
+        });
+
+        window.addEventListener("click", (e) => {
+            if (e.target === modal) {
+                modal.classList.add("hidden");
+            }
+        });
+    });
+
+    function closeModal() {
+        document.getElementById("addProjectModal").classList.add("hidden");
+        document.getElementById("addProjectForm").reset();
+        const preview = document.getElementById('logo-preview');
+        if (preview) preview.classList.add('hidden');
+    }
 </script>
 
 {{-- DataTables AJAX & ADD DATA--}}
@@ -213,8 +221,7 @@ form.addEventListener("submit", function (e) {
         document.getElementById('logo-preview')?.classList.add('hidden');
 
         // Close modal
-        const modalCloseBtn = document.querySelector('[data-modal-toggle="addProjectModal"]');
-        if (modalCloseBtn) modalCloseBtn.click();
+        document.getElementById("addProjectModal").classList.add("hidden");
 
         // Show SweetAlert success
         Swal.fire({
