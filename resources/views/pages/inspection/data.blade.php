@@ -208,10 +208,17 @@ $(document).ready(function () {
 
     // Tombol "View File" membuka modal
     $(document).on('click', '.btn-view', function () {
-        const url = $(this).data('url');
-        $('#pdfViewer').attr('src', url);
+        const rawPath = $(this).data('path'); // ambil path file dari atribut data-path
+        if (!rawPath) return;
+
+        const baseUrl = document.querySelector('meta[name="app-url"]').getAttribute('content');
+        const encodedPath = btoa(rawPath); // base64 encode
+        const fileUrl = `${baseUrl}/view-file/${encodedPath}`;
+
+        $('#pdfViewer').attr('src', fileUrl);
         $('#pdfModal').removeClass('hidden');
     });
+
 
     // Tombol close (X)
     $('#pdfCloseBtn').on('click', function () {

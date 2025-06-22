@@ -90,11 +90,11 @@ class InspectionDetailController extends Controller
             })
             ->addColumn('cert_link', function ($row) {
                 if ($row->cert) {
-                    $url = asset('storage/' . $row->cert);
-                    return '<button class="btn-view" data-url="' . $url . '">View Cert</button>';
+                    $encodedPath = base64_encode($row->cert); // encode path relatif (contoh: coc_files/13-122.pdf)
+                    return '<button class="btn-view" data-path="' . $row->cert . '">View Cert</button>';
                 }
                 return '-';
-            })            
+            })                      
             ->rawColumns(['cert_link']) // supaya link HTML tampil
             ->make(true);
     }
