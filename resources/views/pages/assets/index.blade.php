@@ -264,7 +264,7 @@ $(document).ready(function () {
             data: 'coc',
             render: function (data) {
                 return data
-                    ? `<button onclick="showPdfModal('${baseUrl}/storage/${data}')" class="text-blue-600">View</button>`
+                    ? `<button onclick="showPdfModal('${baseUrl}/view-file/${btoa(data)}')" class="text-blue-600">View</button>`
                     : '-';
             }
         },

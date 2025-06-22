@@ -1,4 +1,6 @@
 <?php
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Response;
 
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\ProjectController;
@@ -20,7 +22,6 @@ use App\Http\Controllers\PmDetailController;
 use App\Http\Controllers\InspectionCategoryController;
 use App\Http\Controllers\InspectionDetailController;
 
-
 use App\Models\Project;
 use App\Models\RetortWorksheet;
 
@@ -33,7 +34,16 @@ Route::get('/login', [AccountController::class, 'showLoginForm'])->name('login')
 Route::post('/login', [AccountController::class, 'login'])->name('login.attempt');
 Route::post('/logout', [AccountController::class, 'logout'])->name('logout');
 Route::get('/assets/select', [AssetListController::class, 'select'])->name('assets.select');
+Route::get('/view-file/{path}', function ($path) {
+    $decodedPath = base64_decode($path); // base64 decode path lengkap
+    $file = storage_path("app/public/" . $decodedPath);
 
+    if (!file_exists($file)) {
+        abort(404);
+    }
+
+    return response()->file($file);
+})->where('path', '.*')->name('view-file');
 // Route yang membutuhkan login
 Route::middleware('auth')->group(function () {
 
