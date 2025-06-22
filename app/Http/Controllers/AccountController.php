@@ -9,6 +9,10 @@ use Illuminate\Support\Facades\Hash;
 use App\Models\Wellinfo;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
+use App\Models\AssetList;
+use App\Models\InspectionDetail;
+use App\Models\PmDetail;
+use Carbon\Carbon;
 
 
 class AccountController extends Controller
@@ -201,18 +205,26 @@ class AccountController extends Controller
 
     public function dashboard()
     {
-        //$user = session('user');
-        $user = Auth::user();
+        $user = auth()->user();
+    
         $totalProjects = Project::count();
         $activeUsers = XUser::where('status', 'Y')->count();
+        $reportCount = Wellinfo::count();
     
-        if (in_array($user->level, ['MASTER', 'Supervisor'])) {
-            $reportCount = Wellinfo::count();
-        } else {
-            $reportCount = Wellinfo::where('id_project', $user->id_project)->count();
-        }
+        $totalAssets = AssetList::count();
     
-        return view('pages.dashboard', compact('totalProjects', 'activeUsers', 'reportCount'));
+        $expiredInspectionCount = InspectionDetail::where('inspection_exp', '<', Carbon::now()->addDays(30))->count();
+    
+        $expiredPmCount = PmDetail::where('pm_due', '<', Carbon::now()->addDays(30))->count();
+    
+        return view('pages.dashboard', compact(
+            'totalProjects',
+            'activeUsers',
+            'reportCount',
+            'totalAssets',
+            'expiredInspectionCount',
+            'expiredPmCount'
+        ));
     }
 
 

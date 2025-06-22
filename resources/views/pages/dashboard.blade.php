@@ -32,28 +32,42 @@
       </div>
 
       {{-- Card Section --}}
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <div class="bg-white p-6 shadow rounded-xl border border-gray-100 text-center">
-              <h3 class="text-lg font-semibold text-gray-800 tracking-wide mb-2">Total Projects</h3>
-              <p class="text-4xl font-extrabold text-green-600">{{ $totalProjects }}</p>
-          </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mt-6">
+            {{-- Existing Cards --}}
+            <div class="bg-white p-6 shadow rounded-xl border border-gray-100 text-center">
+                <h3 class="text-lg font-semibold text-gray-800 tracking-wide mb-2">Total Projects</h3>
+                <p class="text-4xl font-extrabold text-green-600">{{ $totalProjects }}</p>
+            </div>
 
-          <div class="bg-white p-6 shadow rounded-xl border border-gray-100 text-center">
-              <h3 class="text-lg font-semibold text-gray-800 tracking-wide mb-2">Active Users</h3>
-              <p class="text-4xl font-extrabold text-green-600">{{ $activeUsers }}</p>
-          </div>
+            <div class="bg-white p-6 shadow rounded-xl border border-gray-100 text-center">
+                <h3 class="text-lg font-semibold text-gray-800 tracking-wide mb-2">Active Users</h3>
+                <p class="text-4xl font-extrabold text-green-600">{{ $activeUsers }}</p>
+            </div>
 
-          <div class="bg-white p-6 shadow rounded-xl border border-gray-100 text-center">
-              @if (in_array($user->level, ['Operator', 'Staff']))
-                  Reports submitted for project <span class="text-green-700 font-bold">
-                    {{ $user->project->operator_name ?? '-' }} - {{ $user->project->drillingrig ?? '-' }} - {{ $user->project->wellname ?? '-' }}
-                  </span>
-              @else
-                  Reports Submitted
-              @endif
-              <p class="text-4xl font-extrabold text-green-600">{{ $reportCount }}</p>
-          </div>
-      </div>
+            <div class="bg-white p-6 shadow rounded-xl border border-gray-100 text-center">
+                <h3 class="text-lg font-semibold text-gray-800 tracking-wide mb-2">Reports Submitted</h3>
+                <p class="text-4xl font-extrabold text-green-600">{{ $reportCount }}</p>
+            </div>
+
+            {{-- New Card: Total Assets --}}
+            <div class="bg-white p-6 shadow rounded-xl border border-gray-100 text-center">
+                <h3 class="text-lg font-semibold text-gray-800 tracking-wide mb-2">Total Assets</h3>
+                <p class="text-4xl font-extrabold text-green-600">{{ $totalAssets }}</p>
+            </div>
+
+            {{-- New Card: Inspection Expiring < 30 Days --}}
+            <div class="bg-white p-6 shadow rounded-xl border border-gray-100 text-center">
+                <h3 class="text-lg font-semibold text-gray-800 tracking-wide mb-2">Inspections Expiring &lt; 30d</h3>
+                <p class="text-4xl font-extrabold text-red-600">{{ $expiredInspectionCount }}</p>
+            </div>
+
+            {{-- New Card: PM Expiring < 30 Days --}}
+            <div class="bg-white p-6 shadow rounded-xl border border-gray-100 text-center">
+                <h3 class="text-lg font-semibold text-gray-800 tracking-wide mb-2">PM Expiring &lt; 30d</h3>
+                <p class="text-4xl font-extrabold text-red-600">{{ $expiredPmCount }}</p>
+            </div>
+        </div>
+
 
 
 
