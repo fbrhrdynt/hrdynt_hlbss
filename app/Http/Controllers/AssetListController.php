@@ -129,9 +129,18 @@ class AssetListController extends Controller
             Storage::disk('public')->delete($asset->coc);
         }
     
+        // Hapus file sertifikat (cert) dari setiap inspection detail jika ada
+        foreach ($asset->inspectionDetails as $detail) {
+            if ($detail->cert && Storage::disk('public')->exists($detail->cert)) {
+                Storage::disk('public')->delete($detail->cert);
+            }
+        }
+    
+        // Delete asset (inspectionDetails otomatis ikut terhapus via model boot)
         $asset->delete();
     
-        return response()->json(['message' => 'Asset and its file deleted successfully']);
+        return response()->json(['message' => 'Asset, COC, and related inspections deleted successfully.']);
     }
+    
     
 }

@@ -29,4 +29,16 @@ class InspectionDetail extends Model
     {
         return $this->belongsTo(AssetList::class, 'id_asset_list');
     }
+
+    protected static function boot()
+    {
+        parent::boot();
+    
+        static::deleting(function ($inspection) {
+            if ($inspection->cert && Storage::disk('public')->exists($inspection->cert)) {
+                Storage::disk('public')->delete($inspection->cert);
+            }
+        });
+    }
+    
 }
