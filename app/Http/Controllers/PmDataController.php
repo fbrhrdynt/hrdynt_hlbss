@@ -63,8 +63,6 @@ class PmDataController extends Controller
             })
             ->addColumn('action', function($row) use ($categoryId) {
                 return '
-                    <a href="'.route('pm.data.edit', [$categoryId, $row->id]).'" class="text-yellow-500 hover:underline">Edit</a>
-                    |
                     <button onclick="confirmDelete('.$categoryId.', '.$row->id.')" class="text-red-600 hover:underline">Delete</button>
                 ';
             })
@@ -133,6 +131,24 @@ class PmDataController extends Controller
         }
     
         return response()->download($fullPath);
+    }
+    
+    public function destroy($categoryId, $fileId)
+    {
+        $data = PmData::where('category_id', $categoryId)->findOrFail($fileId);
+    
+        try {
+            Storage::disk('public')->delete($data->file_path);
+            $data->delete();
+    
+            return response()->json([
+                'message' => 'File has been successfully deleted.'
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'message' => 'Delete failed: ' . $e->getMessage()
+            ], 500);
+        }
     }
     
 }

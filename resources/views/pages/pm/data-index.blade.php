@@ -156,22 +156,33 @@
         });
     });
 
-    function confirmDelete(categoryId, fileId, title) {
-        Swal.fire({
-            title: 'Are you sure?',
-            text: `File "${title}" will be permanently deleted!`,
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonColor: '#d33',
-            cancelButtonColor: '#6c757d',
-            confirmButtonText: 'Yes, delete it!'
-        }).then((result) => {
-            if (result.isConfirmed) {
-                const baseUrl = "{{ url('pm-admin') }}";
-                window.location.href = `${baseUrl}/${categoryId}/${fileId}/delete`;
-            }
-        });
-    }
+function confirmDelete(categoryId, fileId, title) {
+    Swal.fire({
+        title: 'Are you sure?',
+        text: `File "${title}" will be permanently deleted!`,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        cancelButtonColor: '#6c757d',
+        confirmButtonText: 'Yes, delete it!'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            $.ajax({
+                url: `/pm-admin/${categoryId}/${fileId}/delete`,
+                type: 'DELETE',
+                success: function (res) {
+                    Swal.fire('Deleted!', res.message, 'success');
+                    table.ajax.reload(null, false);
+                },
+                error: function (xhr) {
+                    Swal.fire('Failed', xhr.responseJSON?.message || 'Something went wrong.', 'error');
+                }
+            });
+        }
+    });
+}
+
+
 </script>
 
 @endsection
