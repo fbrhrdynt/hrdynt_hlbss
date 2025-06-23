@@ -251,20 +251,21 @@ class AccountController extends Controller
         $token = Str::random(64);
         $cacheKey = 'reset_token_' . $token;
     
-        // Store token in cache for 15 minutes
+        // Store email in cache for 15 minutes
         Cache::put($cacheKey, $user->email, now()->addMinutes(15));
     
         // Generate reset link
         $resetLink = route('reset.form', ['token' => $token]);
     
-        // Send reset email
-        Mail::raw("Click the link below to reset your FOTrack password:\n\n$resetLink\n\nThis link will expire in 15 minutes.", function ($message) use ($user) {
+        // Send HTML email
+        Mail::send('emails.reset-password', ['resetLink' => $resetLink, 'user' => $user], function ($message) use ($user) {
             $message->to($user->email)
-                    ->subject('FOTrack Password Reset');
+                    ->subject('Reset Your FOTrack Password');
         });
     
         return back()->with('success', 'A reset link has been sent to your email address.');
     }
+    
     
     public function showResetForm($token)
     {
