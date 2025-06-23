@@ -47,7 +47,7 @@ $user = auth()->user();
                 @if ($lockReport === 'NO')
                     {{-- Edit Report --}}
                     <li class="me-2">
-                        <a href="{{ url("projects/details/{$projectId}/{$wellinfoId}/edit-first") }}" class="inline-block p-4 border-b-2 rounded-t-lg {{ request()->routeIs('projects.details*') ? 'tab-active' : 'border-transparent hover:text-gray-600 hover:border-gray-300' }}"><i class="fa-regular fa-tower-observation"></i> Well Detail</a>
+                        <a href="{{ url("projects/details/{$projectId}/{$wellinfoId}/edit-first") }}" class="inline-block p-4 border-b-2 rounded-t-lg {{ request()->routeIs('projects.details*') ? 'tab-active' : 'border-transparent hover:text-gray-600 hover:border-gray-300' }}"><i class="fa-solid fa-info"></i> Well Detail</a>
                     </li>
                     {{-- Edit Well Info --}}
                     <li class="me-2">
@@ -55,7 +55,7 @@ $user = auth()->user();
                     </li>
                     {{-- Edit Active Mud Properties --}}
                     <li class="me-2">
-                        <a href="{{ url("projects/details/{$projectId}/{$wellinfoId}/edit-amp") }}" class="inline-block p-4 border-b-2 rounded-t-lg {{ request()->routeIs('projects.details*') ? 'tab-active' : 'border-transparent hover:text-gray-600 hover:border-gray-300' }}"><i class="fa-regular fa-calculator"></i> Active Mud Properties</a>
+                        <a href="{{ url("projects/details/{$projectId}/{$wellinfoId}/edit-amp") }}" class="inline-block p-4 border-b-2 rounded-t-lg {{ request()->routeIs('projects.details*') ? 'tab-active' : 'border-transparent hover:text-gray-600 hover:border-gray-300' }}"><i class="fa-solid fa-calculator"></i> Active Mud Properties</a>
                     </li>
 
                     {{-- Equipment Menu --}}
@@ -150,7 +150,7 @@ $user = auth()->user();
 
                     {{-- Edit Retort Worksheet --}}
                     <li class="me-2">
-                        <a href="{{ url("projects/details/{$projectId}/{$wellinfoId}/retort") }}" class="inline-block p-4 border-b-2 rounded-t-lg {{ request()->routeIs('projects.details*') ? 'tab-active' : 'border-transparent hover:text-gray-600 hover:border-gray-300' }}"><i class="fa-regular fa-square-root-variable"></i> Retort Worksheet</a>
+                        <a href="{{ url("projects/details/{$projectId}/{$wellinfoId}/retort") }}" class="inline-block p-4 border-b-2 rounded-t-lg {{ request()->routeIs('projects.details*') ? 'tab-active' : 'border-transparent hover:text-gray-600 hover:border-gray-300' }}"><i class="fa-solid fa-square-root-variable"></i> Retort Worksheet</a>
                     </li>
                     {{-- Edit Cuttings by Passed --}}
                     <li class="me-2">
@@ -162,7 +162,7 @@ $user = auth()->user();
                     </li>
                     {{-- Edit PERSONNEL --}}
                     <li class="me-2">
-                        <a href="{{ url("projects/details/{$projectId}/{$wellinfoId}/personnel") }}" class="inline-block p-4 border-b-2 rounded-t-lg {{ request()->routeIs('projects.details*') ? 'tab-active' : 'border-transparent hover:text-gray-600 hover:border-gray-300' }}"><i class="fa-regular fa-users"></i> Personnel</a>
+                        <a href="{{ url("projects/details/{$projectId}/{$wellinfoId}/personnel") }}" class="inline-block p-4 border-b-2 rounded-t-lg {{ request()->routeIs('projects.details*') ? 'tab-active' : 'border-transparent hover:text-gray-600 hover:border-gray-300' }}"><i class="fa-solid fa-users"></i> Personnel</a>
                     </li>
                 @endif
         @endif
@@ -171,12 +171,12 @@ $user = auth()->user();
             {{-- Assets Categories --}}
             <li class="me-2">
                 <a href="{{ url('assets-category') }}" class="inline-block p-4 border-b-2 rounded-t-lg {{ request()->routeIs('asset*') ? 'tab-active' : 'border-transparent hover:text-gray-600 hover:border-gray-300' }}">
-                <i class="fa-regular fa-tractor"></i> Asset Category</a>
+                <i class="fa-regular fa-object-ungroup"></i> Asset Category</a>
             </li>
             {{-- Assets List --}}
             <li class="me-2">
                 <a href="{{ url('assets') }}" class="inline-block p-4 border-b-2 rounded-t-lg {{ request()->routeIs('asset*') ? 'tab-active' : 'border-transparent hover:text-gray-600 hover:border-gray-300' }}">
-                <i class="fa-regular fa-tractor"></i> Assets</a>
+                <i class="fa-regular fa-rectangle-list"></i> Assets</a>
             </li>
         @endif
 
@@ -199,6 +199,7 @@ $user = auth()->user();
                 <a href="{{ url('preventive-maintenance') }}" class="inline-block p-4 border-b-2 rounded-t-lg {{ request()->routeIs('preventive*') ? 'tab-active' : 'border-transparent hover:text-gray-600 hover:border-gray-300' }}">
                 <i class="fa-regular fa-file"></i> PM Files</a>
             </li>
+            <?php /*
             {{-- PM Categories --}}
             <li class="me-2">
                 <a href="{{ url('preventive-category') }}" class="inline-block p-4 border-b-2 rounded-t-lg {{ request()->routeIs('preventive*') ? 'tab-active' : 'border-transparent hover:text-gray-600 hover:border-gray-300' }}">
@@ -209,6 +210,7 @@ $user = auth()->user();
                 <a href="{{ url('preventive-data') }}" class="inline-block p-4 border-b-2 rounded-t-lg {{ request()->routeIs('preventive*') ? 'tab-active' : 'border-transparent hover:text-gray-600 hover:border-gray-300' }}">
                 <i class="fa-regular fa-rectangle-list"></i> PM Data</a>
             </li>
+            */ ?>
         @endif
         </ul>
     </div>

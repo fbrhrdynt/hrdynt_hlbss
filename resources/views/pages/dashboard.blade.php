@@ -61,11 +61,13 @@
                 <p class="text-4xl font-extrabold text-red-600">{{ $expiredInspectionCount }}</p>
             </div>
 
+            <?php /*
             {{-- New Card: PM Expiring < 30 Days --}}
             <div class="bg-white p-6 shadow rounded-xl border border-gray-100 text-center">
                 <h3 class="text-lg font-semibold text-gray-800 tracking-wide mb-2">PM Expiring &lt; 30d</h3>
                 <p class="text-4xl font-extrabold text-red-600">{{ $expiredPmCount }}</p>
             </div>
+            */ ?>
         </div>
 
 

@@ -45,7 +45,9 @@
                     <th>Status</th>
                     <th>COC</th>
                     <th>Inspection</th>
+                    <?php /*
                     <th>PM</th>
+                    */ ?>
                     <th>Action</th>
                 </tr>
             </thead>
@@ -277,6 +279,7 @@ $(document).ready(function () {
             orderable: false,
             searchable: false
         },
+        /*
         {
             data: null,
             title: 'PM',
@@ -286,6 +289,7 @@ $(document).ready(function () {
             orderable: false,
             searchable: false
         },
+        */
         {
             data: null,
             orderable: false,

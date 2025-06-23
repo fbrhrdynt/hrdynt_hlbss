@@ -86,7 +86,7 @@ $user = auth()->user();
                     <li>
                         <a href="{{ url("projects/details/{$projectId}/{$wellinfoId}/edit-first") }}"
                           class="BpcA_ZTX79XDgSc71n2v YRrCJSr_j5nopfm4duUc Q_jg_EPdNf9eDMn1mLI2 mveJTCIb2WII7J4sY22F FJRldeiG2gFGZfuKgp88 d3C8uAdJKNl1jzfE9ynq ezMFUVl744lvw6ht0lFe __9sbu0yrzdhGIkLWNXl _7KA5gD55t2lxf9Jkj20 OyABRrnTV_kvHV7dJ0uE OPrb_iG5WDy_7F05BDOX">
-                          <i class="fa-regular fa-tower-observation"></i>
+                          <i class="fa-solid fa-info"></i>
                             <span class="oA7zcT_42jVeFuWTXQnq">Well Detail</span>
                         </a>
                     </li>
@@ -104,7 +104,7 @@ $user = auth()->user();
                     <li>
                         <a href="{{ url("projects/details/{$projectId}/{$wellinfoId}/edit-amp") }}"
                           class="BpcA_ZTX79XDgSc71n2v YRrCJSr_j5nopfm4duUc Q_jg_EPdNf9eDMn1mLI2 mveJTCIb2WII7J4sY22F FJRldeiG2gFGZfuKgp88 d3C8uAdJKNl1jzfE9ynq ezMFUVl744lvw6ht0lFe __9sbu0yrzdhGIkLWNXl _7KA5gD55t2lxf9Jkj20 OyABRrnTV_kvHV7dJ0uE OPrb_iG5WDy_7F05BDOX">
-                          <i class="fa-regular fa-calculator"></i>
+                          <i class="fa-solid fa-calculator"></i>
                             <span class="oA7zcT_42jVeFuWTXQnq">Active Mud Properties</span>
                         </a>
                     </li>
@@ -190,7 +190,7 @@ $user = auth()->user();
                     <li>
                         <a href="{{ url("projects/details/{$projectId}/{$wellinfoId}/retort") }}"
                           class="BpcA_ZTX79XDgSc71n2v YRrCJSr_j5nopfm4duUc Q_jg_EPdNf9eDMn1mLI2 mveJTCIb2WII7J4sY22F FJRldeiG2gFGZfuKgp88 d3C8uAdJKNl1jzfE9ynq ezMFUVl744lvw6ht0lFe __9sbu0yrzdhGIkLWNXl _7KA5gD55t2lxf9Jkj20 OyABRrnTV_kvHV7dJ0uE OPrb_iG5WDy_7F05BDOX">
-                          <i class="fa-regular fa-square-root-variable"></i>
+                          <i class="fa-solid fa-square-root-variable"></i>
                             <span class="oA7zcT_42jVeFuWTXQnq">Retort Worksheet</span>
                         </a>
                     </li>
@@ -218,7 +218,7 @@ $user = auth()->user();
                     <li>
                         <a href="{{ url("projects/details/{$projectId}/{$wellinfoId}/personnel") }}"
                           class="BpcA_ZTX79XDgSc71n2v YRrCJSr_j5nopfm4duUc Q_jg_EPdNf9eDMn1mLI2 mveJTCIb2WII7J4sY22F FJRldeiG2gFGZfuKgp88 d3C8uAdJKNl1jzfE9ynq ezMFUVl744lvw6ht0lFe __9sbu0yrzdhGIkLWNXl _7KA5gD55t2lxf9Jkj20 OyABRrnTV_kvHV7dJ0uE OPrb_iG5WDy_7F05BDOX">
-                          <i class="fa-regular fa-users"></i>
+                          <i class="fa-solid fa-users"></i>
                             <span class="oA7zcT_42jVeFuWTXQnq">Personnel</span>
                         </a>
                     </li>
@@ -235,7 +235,7 @@ $user = auth()->user();
                 <li>
                     <a href="{{ url('assets-category') }}"
                       class="BpcA_ZTX79XDgSc71n2v YRrCJSr_j5nopfm4duUc Q_jg_EPdNf9eDMn1mLI2 mveJTCIb2WII7J4sY22F FJRldeiG2gFGZfuKgp88 d3C8uAdJKNl1jzfE9ynq ezMFUVl744lvw6ht0lFe __9sbu0yrzdhGIkLWNXl _7KA5gD55t2lxf9Jkj20 OyABRrnTV_kvHV7dJ0uE OPrb_iG5WDy_7F05BDOX">
-                      <i class="fa-regular fa-tractor"></i>
+                      <i class="fa-regular fa-object-ungroup"></i>
                         <span class="oA7zcT_42jVeFuWTXQnq">Asset Category</span>
                     </a>
                 </li>
@@ -243,7 +243,7 @@ $user = auth()->user();
                 <li>
                     <a href="{{ url('assets') }}"
                       class="BpcA_ZTX79XDgSc71n2v YRrCJSr_j5nopfm4duUc Q_jg_EPdNf9eDMn1mLI2 mveJTCIb2WII7J4sY22F FJRldeiG2gFGZfuKgp88 d3C8uAdJKNl1jzfE9ynq ezMFUVl744lvw6ht0lFe __9sbu0yrzdhGIkLWNXl _7KA5gD55t2lxf9Jkj20 OyABRrnTV_kvHV7dJ0uE OPrb_iG5WDy_7F05BDOX">
-                      <i class="fa-regular fa-tractor"></i>
+                      <i class="fa-solid fa-rectangle-list"></i>
                         <span class="oA7zcT_42jVeFuWTXQnq">Assets</span>
                     </a>
                 </li>
@@ -281,6 +281,7 @@ $user = auth()->user();
                         <span class="oA7zcT_42jVeFuWTXQnq">PM Files</span>
                     </a>
                 </li>
+                <?php /*
                 {{-- PM Categories --}}
                 <li>
                     <a href="{{ url('preventive-category') }}"
@@ -297,6 +298,7 @@ $user = auth()->user();
                         <span class="oA7zcT_42jVeFuWTXQnq">PM Data</span>
                     </a>
                 </li>
+                */ ?>
             </ul>
         @endif
 
