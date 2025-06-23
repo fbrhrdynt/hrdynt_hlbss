@@ -233,12 +233,10 @@ class AccountController extends Controller
 
 
 
-
     public function showForgotForm()
     {
-        return view('auth.password-reset'); // ← sesuai file gabungan
+        return view('auth.password-reset');
     }
-
     
     public function sendResetLink(Request $request)
     {
@@ -247,24 +245,25 @@ class AccountController extends Controller
         $user = XUser::where('email', $request->email)->first();
     
         if (!$user) {
-            return back()->withErrors(['email' => 'Email tidak ditemukan.']);
+            return back()->withErrors(['email' => 'Email address not found.']);
         }
     
         $token = Str::random(64);
         $cacheKey = 'reset_token_' . $token;
     
-        // Simpan email dan token di cache selama 15 menit
+        // Store token in cache for 15 minutes
         Cache::put($cacheKey, $user->email, now()->addMinutes(15));
     
-        // Kirim email (gunakan Mail::send atau notif manual)
+        // Generate reset link
         $resetLink = route('reset.form', ['token' => $token]);
     
-        Mail::raw("Klik link berikut untuk reset password Anda: $resetLink\n\nLink ini hanya berlaku selama 15 menit.", function ($message) use ($user) {
+        // Send reset email
+        Mail::raw("Click the link below to reset your FOTrack password:\n\n$resetLink\n\nThis link will expire in 15 minutes.", function ($message) use ($user) {
             $message->to($user->email)
-                    ->subject('Reset Password FOTrack');
+                    ->subject('FOTrack Password Reset');
         });
     
-        return back()->with('success', 'Link reset telah dikirim ke email Anda.');
+        return back()->with('success', 'A reset link has been sent to your email address.');
     }
     
     public function showResetForm($token)
@@ -272,12 +271,11 @@ class AccountController extends Controller
         $cacheKey = 'reset_token_' . $token;
     
         if (!Cache::has($cacheKey)) {
-            return redirect()->route('forgot.form')->withErrors(['token' => 'Token tidak valid atau sudah kadaluarsa.']);
+            return redirect()->route('forgot.form')->withErrors(['token' => 'The reset token is invalid or has expired.']);
         }
     
-        return view('auth.password-reset', compact('token')); // ← gunakan file gabungan
+        return view('auth.password-reset', compact('token'));
     }
-    
     
     public function handleReset(Request $request)
     {
@@ -290,22 +288,21 @@ class AccountController extends Controller
         $email = Cache::get($cacheKey);
     
         if (!$email) {
-            return redirect()->route('forgot.form')->withErrors(['token' => 'Token tidak valid atau sudah kadaluarsa.']);
+            return redirect()->route('forgot.form')->withErrors(['token' => 'The reset token is invalid or has expired.']);
         }
     
         $user = XUser::where('email', $email)->first();
     
         if (!$user) {
-            return redirect()->route('forgot.form')->withErrors(['email' => 'User tidak ditemukan.']);
+            return redirect()->route('forgot.form')->withErrors(['email' => 'User not found.']);
         }
     
         $user->pass_login = bcrypt($request->pass_login);
         $user->save();
     
-        // Hapus token dari cache
         Cache::forget($cacheKey);
     
-        return redirect()->route('login')->with('success', 'Password berhasil diubah.');
+        return redirect()->route('login')->with('success', 'Your password has been successfully updated.');
     }
-
+    
 }
