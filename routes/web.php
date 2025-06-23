@@ -44,6 +44,14 @@ Route::get('/view-file/{path}', function ($path) {
 
     return response()->file($file);
 })->where('path', '.*')->name('view-file');
+
+Route::get('/forgot-password', [AccountController::class, 'showForgotForm'])->name('forgot.form');
+Route::post('/forgot-password', [AccountController::class, 'sendResetLink'])->name('forgot.send');
+
+Route::get('/reset-password/{token}', [AccountController::class, 'showResetForm'])->name('reset.form');
+Route::post('/reset-password', [AccountController::class, 'handleReset'])->name('reset.handle');
+
+
 // Route yang membutuhkan login
 Route::middleware('auth')->group(function () {
 

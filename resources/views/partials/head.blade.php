@@ -23,7 +23,18 @@
 <link rel="apple-touch-icon" href="{{ asset('isi/icons_fotrack/centrifuge.png') }}">
 
 <!-- Manifest dan theme-color (opsional) -->
-<link rel="manifest" href="/site.webmanifest">
+
 <meta name="theme-color" content="#ffffff">
+
+
+
+<script>
+  
+  if (localStorage.getItem("color-theme") === "dark" || (!("color-theme" in localStorage) && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+    document.documentElement.classList.add("v2fLMH8w3xgUEQcl63H9", "dark");
+  } else {
+    document.documentElement.classList.remove("v2fLMH8w3xgUEQcl63H9", "dark");
+  }
+</script>
 
   </head>

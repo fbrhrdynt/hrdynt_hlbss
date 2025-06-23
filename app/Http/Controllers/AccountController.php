@@ -13,6 +13,9 @@ use App\Models\AssetList;
 use App\Models\InspectionDetail;
 use App\Models\PmDetail;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Mail;
 
 
 class AccountController extends Controller
@@ -227,5 +230,82 @@ class AccountController extends Controller
         ));
     }
 
+
+
+
+
+    public function showForgotForm()
+    {
+        return view('auth.password-reset'); // ← sesuai file gabungan
+    }
+
+    
+    public function sendResetLink(Request $request)
+    {
+        $request->validate(['email' => 'required|email']);
+    
+        $user = XUser::where('email', $request->email)->first();
+    
+        if (!$user) {
+            return back()->withErrors(['email' => 'Email tidak ditemukan.']);
+        }
+    
+        $token = Str::random(64);
+        $cacheKey = 'reset_token_' . $token;
+    
+        // Simpan email dan token di cache selama 15 menit
+        Cache::put($cacheKey, $user->email, now()->addMinutes(15));
+    
+        // Kirim email (gunakan Mail::send atau notif manual)
+        $resetLink = route('reset.form', ['token' => $token]);
+    
+        Mail::raw("Klik link berikut untuk reset password Anda: $resetLink\n\nLink ini hanya berlaku selama 15 menit.", function ($message) use ($user) {
+            $message->to($user->email)
+                    ->subject('Reset Password FOTrack');
+        });
+    
+        return back()->with('success', 'Link reset telah dikirim ke email Anda.');
+    }
+    
+    public function showResetForm($token)
+    {
+        $cacheKey = 'reset_token_' . $token;
+    
+        if (!Cache::has($cacheKey)) {
+            return redirect()->route('forgot.form')->withErrors(['token' => 'Token tidak valid atau sudah kadaluarsa.']);
+        }
+    
+        return view('auth.password-reset', compact('token')); // ← gunakan file gabungan
+    }
+    
+    
+    public function handleReset(Request $request)
+    {
+        $request->validate([
+            'token' => 'required',
+            'pass_login' => 'required|min:6|confirmed',
+        ]);
+    
+        $cacheKey = 'reset_token_' . $request->token;
+        $email = Cache::get($cacheKey);
+    
+        if (!$email) {
+            return redirect()->route('forgot.form')->withErrors(['token' => 'Token tidak valid atau sudah kadaluarsa.']);
+        }
+    
+        $user = XUser::where('email', $email)->first();
+    
+        if (!$user) {
+            return redirect()->route('forgot.form')->withErrors(['email' => 'User tidak ditemukan.']);
+        }
+    
+        $user->pass_login = bcrypt($request->pass_login);
+        $user->save();
+    
+        // Hapus token dari cache
+        Cache::forget($cacheKey);
+    
+        return redirect()->route('login')->with('success', 'Password berhasil diubah.');
+    }
 
 }
