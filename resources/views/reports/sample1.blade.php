@@ -1063,7 +1063,7 @@
     <table width="100%" border="" class="center">
         <!-- CHARTS -->
         <tr>
-            <td width="19.5%">
+            <td width="19.5%" class="kiri">
                 SG Base Fluids
             </td>
             <td width="5.5%" class="kanan">
@@ -1093,7 +1093,7 @@
             </td>
         </tr>
         <tr>
-            <td width="19.5%">
+            <td width="19.5%" class="kiri">
                 SG Drill Solids/Cuttings
             </td>
             <td width="5.5%" class="kanan">
@@ -1116,7 +1116,7 @@
             </td>
         </tr>
         <tr>
-            <td width="19.5%">
+            <td width="19.5%" class="kiri">
                 Empty Retort Cell Wt
             </td>
             <td width="5.5%" class="kanan">
@@ -1139,7 +1139,7 @@
             </td>
         </tr>
         <tr>
-            <td width="19.5%">
+            <td width="19.5%" class="kiri">
                 Cell + Wet Sample Wt
             </td>
             <td width="5.5%" class="kanan">
@@ -1162,7 +1162,7 @@
             </td>
         </tr>
         <tr>
-            <td width="19.5%">
+            <td width="19.5%" class="kiri">
                 Cell + Dry Cuttings Wt
             </td>
             <td width="5.5%" class="kanan">
@@ -1185,7 +1185,7 @@
             </td>
         </tr>
         <tr>
-            <td width="19.5%">
+            <td width="19.5%" class="kiri">
                 Empty Grad. Cyl. Wt
             </td>
             <td width="5.5%" class="kanan">
@@ -1208,7 +1208,7 @@
             </td>
         </tr>
         <tr>
-            <td width="19.5%">
+            <td width="19.5%" class="kiri">
                 Water Vol in Cylinder
             </td>
             <td width="5.5%" class="kanan">
@@ -1231,7 +1231,7 @@
             </td>
         </tr>
         <tr>
-            <td width="19.5%">
+            <td width="19.5%" class="kiri">
                 Base Fluids Vol in Cylinder
             </td>
             <td width="5.5%" class="kanan">
@@ -1254,7 +1254,7 @@
             </td>
         </tr>
         <tr>
-            <td width="19.5%">
+            <td width="19.5%" class="kiri">
                 Wt Cyl+Water+BaseFluids
             </td>
             <td width="5.5%" class="kanan">
@@ -1277,7 +1277,7 @@
             </td>
         </tr>
         <tr>
-            <td width="19.5%">
+            <td width="19.5%" class="kiri">
                 Mass of Wet Cuttings
             </td>
             <td width="5.5%" class="kanan">
@@ -1300,7 +1300,7 @@
             </td>
         </tr>
         <tr>
-            <td width="19.5%">
+            <td width="19.5%" class="kiri">
                 Mass of Dry Cuttings
             </td>
             <td width="5.5%" class="kanan">
@@ -1323,7 +1323,7 @@
             </td>
         </tr>
         <tr>
-            <td width="19.5%">
+            <td width="19.5%" class="kiri">
                 Wt of Water & Base Fluids
             </td>
             <td width="5.5%" class="kanan">
@@ -1349,7 +1349,7 @@
             </td>
         </tr>
         <tr>
-            <td width="19.5%">
+            <td width="19.5%" class="kiri">
                 Mass of Base Fluids
             </td>
             <td width="5.5%" class="kanan">
@@ -1375,7 +1375,7 @@
             </td>
         </tr>
         <tr>
-            <td width="19.5%">
+            <td width="19.5%" class="kiri">
                 <b>Mud-on-Cuttings</b>
             </td>
             <td width="5.5%" class="kanan" style="font-size: 6px;">
@@ -1398,7 +1398,7 @@
             </td>
         </tr>
         <tr>
-            <td width="19.5%">
+            <td width="19.5%" class="kiri">
                 <b>Oil-on-Cuttings (w.m)</b>
             </td>
             <td width="5.5%" class="kanan">
@@ -1421,7 +1421,7 @@
             </td>
         </tr>
         <tr>
-            <td width="19.5%">
+            <td width="19.5%" class="kiri">
                 % of Cuttings Discharged
             </td>
             <td width="5.5%" class="kanan">
@@ -1467,7 +1467,7 @@
             </td>
         </tr>
         <tr>
-            <td width="19.5%">
+            <td width="19.5%" class="kiri">
                 Vol Mud Discharge
             </td>
             <td width="5.5%" class="kanan">
