@@ -7,7 +7,7 @@
 <body style="font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 30px; color: #333;">
     <div style="max-width: 600px; margin: auto; background: #ffffff; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1);">
 
-        <h2 style="color: #2d3748;">Hello {{ $user->employee_name }},</h2>
+        <h2 style="color: #cc2133;">Hello {{ $user->employee_name }},</h2>
 
         <p>You recently requested to reset your FOTrack account password.</p>
 
@@ -15,7 +15,7 @@
 
         <div style="text-align: center; margin: 30px 0;">
             <a href="{{ $resetLink }}"
-               style="background-color: #059669; color: white; text-decoration: none; padding: 12px 24px; border-radius: 6px; display: inline-block;">
+               style="background-color: #cc2133; color: white; text-decoration: none; padding: 12px 24px; border-radius: 6px; display: inline-block;">
                 Reset Password
             </a>
         </div>

@@ -21,11 +21,11 @@ hover : #d90017
 
 .custom-input:focus {
     outline: none  !important;
-    border-color: #267544  !important; /* blue-500 */
-    box-shadow: 0 0 0 3px #267544  !important; /* Focus ring */
+    border-color: #cc2133  !important; /* blue-500 */
+    box-shadow: 0 0 0 3px #cc2133  !important; /* Focus ring */
 }
 .custom-btn-submit {
-    background-color: #267544  !important; /* blue-600 */
+    background-color: #cc2133  !important; /* blue-600 */
     color: white  !important;
     padding: 0.5rem 1.25rem  !important;
     border-radius: 0.5rem  !important;
@@ -37,7 +37,7 @@ hover : #d90017
 }
 
 .custom-btn-submit:hover {
-    background-color: #164729  !important; /* blue-700 */
+    background-color: #d90017  !important; /* blue-700 */
 }
 
 .custom-btn-cancel {
@@ -78,7 +78,7 @@ input.custom-input[readonly] {
 [x-cloak] { display: none !important; }
 
 .btn-view {
-    background-color: #267544;
+    background-color: #cc2133;
     color: white;
     padding: 4px 12px;
     border-radius: 4px;
