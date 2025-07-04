@@ -31,7 +31,7 @@
                             <label for="cf1_model" class="block font-medium mb-1">Model</label>
                             <select name="cf1_model" id="cf1_model" class="custom-input w-full">
                                 <option value="">Choose One</option>
-                                @foreach(['7200VFD'=>'DE-7200 VFD','1000FHD'=>'DE-1000 FHD','1000VFD'=>'DE-1000 VFD','1000GBD'=>'DE-1000 GBD','1000FRDRYER'=>'DE-1000 fr DRYER','HNH'=>'CENTRIFUGE H&H','CSI'=>'CENTRIFUGE CSI'] as $key => $label)
+                                @foreach(['7200VFD'=>'DE-7200 VFD','1000FHD'=>'DE-1000 FHD','1000VFD'=>'DE-1000 VFD','1000GBD'=>'DE-1000 GBD','1000FRDRYER'=>'DE-1000 fr DRYER','HNH'=>'CENTRIFUGE H&H','CSI'=>'CENTRIFUGE CSI','G-Tech BC20'=>'G-Tech BC20','G-Tech Echo-3'=>'G-Tech Echo-3','Elgin 1450 HD2'=>'Elgin 1450 HD2'] as $key => $label)
                                     <option value="{{ $key }}" {{ $details->cf1_model == $key ? 'selected' : '' }}>{{ $label }}</option>
                                 @endforeach
                             </select>
@@ -42,7 +42,7 @@
                             <label for="cf1_modeofopr" class="block font-medium mb-1">Mode of Operation</label>
                             <select name="cf1_modeofopr" id="cf1_modeofopr" class="custom-input w-full">
                                 <option value="">Choose One</option>
-                                @foreach(['FRDREYR' => 'FR DRYER', 'SLDREMOVAL' => 'SOLID REMOVAL', 'BARITE' => 'BARITE RECOVERY'] as $key => $label)
+                                @foreach(['FRDREYR' => 'Fr. Dryer', 'SLDREMOVAL' => 'SOLID REMOVAL', 'BARITE' => 'BARITE RECOVERY'] as $key => $label)
                                     <option value="{{ $key }}" {{ $details->cf1_modeofopr == $key ? 'selected' : '' }}>{{ $label }}</option>
                                 @endforeach
                             </select>

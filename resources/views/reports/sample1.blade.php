@@ -422,15 +422,24 @@
             <td width="5%" class="kanan">
                 
             </td>
+            @php
+                $modeMap = [
+                    'FRDREYR' => 'Fr. Dryer',
+                    'SLDREMOVAL' => 'SOLID REMOVAL',
+                    'BARITE' => 'BARITE RECOVERY',
+                ];
+            @endphp
+
             <td width="9%" class="center">
-            {{ $details->cf1_modeofopr ?? '-' }}
+                {{ $modeMap[$details->cf1_modeofopr] ?? $details->cf1_modeofopr ?? '-' }}
             </td>
             <td width="9.5%" class="center">
-            {{ $details->cf2_modeofopr ?? '-' }}
+                {{ $modeMap[$details->cf2_modeofopr] ?? $details->cf2_modeofopr ?? '-' }}
             </td>
             <td width="10%" class="center">
-            {{ $details->cf3_modeofopr ?? '-' }}
+                {{ $modeMap[$details->cf3_modeofopr] ?? $details->cf3_modeofopr ?? '-' }}
             </td>
+
             <td width="10%" class="center">
                 {{ $details->sh2_name ?? '-' }}
             </td>
@@ -543,7 +552,7 @@
                 
             </td>
             <td width="9%" class="center">
-            {{ $details->cf1_feedsuc ?? '-' }}
+            <span style="font-size: 8px;">{{ $details->cf1_feedsuc ?? '-' }}</span>
             </td>
             <td width="9.5%" class="center">
             {{ $details->cf2_feedsuc ?? '-' }}

@@ -24,20 +24,24 @@
                             <input type="text" name="cf3_sn" value="{{ $details->cf3_sn }}" class="custom-input">
                         </div>
 
+                        {{-- Model --}}
                         <div>
-                            <label>Model</label>
-                            <select name="cf3_model" class="custom-input">
-                                @foreach(['7200VFD', '1000FHD', '1000VFD', '1000GBD', '1000FRDRYER', 'HNH', 'CSI'] as $opt)
-                                    <option value="{{ $opt }}" {{ $details->cf3_model == $opt ? 'selected' : '' }}>{{ $opt }}</option>
+                            <label for="cf3_model" class="block font-medium mb-1">Model</label>
+                            <select name="cf3_model" id="cf3_model" class="custom-input w-full">
+                                <option value="">Choose One</option>
+                                @foreach(['7200VFD'=>'DE-7200 VFD','1000FHD'=>'DE-1000 FHD','1000VFD'=>'DE-1000 VFD','1000GBD'=>'DE-1000 GBD','1000FRDRYER'=>'DE-1000 fr DRYER','HNH'=>'CENTRIFUGE H&H','CSI'=>'CENTRIFUGE CSI','G-Tech BC20'=>'G-Tech BC20','G-Tech Echo-3'=>'G-Tech Echo-3','Elgin 1450 HD2'=>'Elgin 1450 HD2'] as $key => $label)
+                                    <option value="{{ $key }}" {{ $details->cf3_model == $key ? 'selected' : '' }}>{{ $label }}</option>
                                 @endforeach
                             </select>
                         </div>
 
+                        {{-- Mode of Operation --}}
                         <div>
-                            <label>Mode of Operation</label>
-                            <select name="cf3_modeofopr" class="custom-input">
-                                @foreach(['FRDREYR', 'SLDREMOVAL', 'BARITE'] as $opt)
-                                    <option value="{{ $opt }}" {{ $details->cf3_modeofopr == $opt ? 'selected' : '' }}>{{ $opt }}</option>
+                            <label for="cf3_modeofopr" class="block font-medium mb-1">Mode of Operation</label>
+                            <select name="cf3_modeofopr" id="cf3_modeofopr" class="custom-input w-full">
+                                <option value="">Choose One</option>
+                                @foreach(['FRDREYR' => 'Fr. Dryer', 'SLDREMOVAL' => 'SOLID REMOVAL', 'BARITE' => 'BARITE RECOVERY'] as $key => $label)
+                                    <option value="{{ $key }}" {{ $details->cf3_modeofopr == $key ? 'selected' : '' }}>{{ $label }}</option>
                                 @endforeach
                             </select>
                         </div>

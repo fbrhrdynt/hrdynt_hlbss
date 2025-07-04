@@ -142,7 +142,7 @@ class WellinfoController extends Controller
             $project = Project::findOrFail($project_id);
     
             $wellinfo->update($request->only([
-                'platform', 'wellname', 'spud_date', 'location', 'companyman', 'oim', 'mudeng', 'urut'
+                'curdate', 'platform', 'wellname', 'spud_date', 'location', 'companyman', 'oim', 'mudeng', 'urut'
             ]));
     
             return response()->json([
