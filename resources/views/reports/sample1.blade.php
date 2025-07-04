@@ -46,7 +46,7 @@
             @php
                 $logoPath = public_path('baroid.jpeg');
             @endphp
-            <td width="25%">
+            <td width="20%">
                 @if(file_exists($logoPath))
                     <img src="data:image/jpeg;base64,{{ base64_encode(file_get_contents($logoPath)) }}"
                         alt="Company Logo"
@@ -56,18 +56,18 @@
                 @endif
             </td>
 
-            <td width="50%"><B style="font-size:15px">DWM DAILY REPORT NO. {{ $wellinfo->urut }}</B><br>
+            <td width="60%"><B style="font-size:15px">DWM DAILY REPORT NO. {{ $wellinfo->urut }}</B><br>
                 <span style="font-size:10px">BSS - Halliburton, Dusit Thani Complex - 8Th Floor <br>
                 Muroor Rd - Al Nahyan - E25 - Abu Dhabi - United Arab Emirates. Tel: +971 4 303 6666</span>
             </td>
-            <td width="25%">
+            <td width="20%">
                 @php
                     $logoPath = public_path('isi/logos/' . $wellinfo->project->logo);
                 @endphp
                 @if(file_exists($logoPath))
                     <img src="data:image/png;base64,{{ base64_encode(file_get_contents($logoPath)) }}"
                         alt="{{ $wellinfo->project->operator_name ?? '-' }}"
-                        style="width: 70px; height: 35px; object-fit: contain; border: 1px solid #ccc;" />
+                        style="width: 70px; height: auto; object-fit: contain;" />
                 @else
                     <p>No logo</p>
                 @endif
