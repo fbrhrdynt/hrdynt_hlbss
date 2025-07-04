@@ -431,13 +431,13 @@
             @endphp
 
             <td width="9%" class="center">
-                {{ $modeMap[$details->cf1_modeofopr] ?? $details->cf1_modeofopr ?? '-' }}
+                <span style="font-size: 6px;">{{ $modeMap[$details->cf1_modeofopr] ?? $details->cf1_modeofopr ?? '-' }}</span>
             </td>
             <td width="9.5%" class="center">
-                {{ $modeMap[$details->cf2_modeofopr] ?? $details->cf2_modeofopr ?? '-' }}
+                <span style="font-size: 6px;">{{ $modeMap[$details->cf2_modeofopr] ?? $details->cf2_modeofopr ?? '-' }}</span>
             </td>
             <td width="10%" class="center">
-                {{ $modeMap[$details->cf3_modeofopr] ?? $details->cf3_modeofopr ?? '-' }}
+                <span style="font-size: 6px;">{{ $modeMap[$details->cf3_modeofopr] ?? $details->cf3_modeofopr ?? '-' }}</span>
             </td>
 
             <td width="10%" class="center">
@@ -552,13 +552,13 @@
                 
             </td>
             <td width="9%" class="center">
-            <span style="font-size: 8px;">{{ $details->cf1_feedsuc ?? '-' }}</span>
+            <span style="font-size: 6px;">{{ $details->cf1_feedsuc ?? '-' }}</span>
             </td>
             <td width="9.5%" class="center">
-            {{ $details->cf2_feedsuc ?? '-' }}
+            <span style="font-size: 6px;">{{ $details->cf2_feedsuc ?? '-' }}</span>
             </td>
             <td width="10%" class="center">
-            {{ $details->cf3_feedsuc ?? '-' }}
+            <span style="font-size: 6px;">{{ $details->cf3_feedsuc ?? '-' }}</span>
             </td>
             <td width="10%" class="center">
                 {{ $details->sh6_name ?? '-' }}
@@ -584,13 +584,13 @@
                 
             </td>
             <td width="9.5%" class="center">
-            {{ $details->cf1_effluentreturn ?? '-' }}
+            <span style="font-size: 6px;">{{ $details->cf1_effluentreturn ?? '-' }}</span>
             </td>
             <td width="9.5%" class="center">
-            {{ $details->cf2_effluentreturn ?? '-' }}
+            <span style="font-size: 6px;">{{ $details->cf2_effluentreturn ?? '-' }}</span>
             </td>
             <td width="10.5%" class="center">
-            {{ $details->cf3_effluentreturn ?? '-' }}
+            <span style="font-size: 6px;">{{ $details->cf3_effluentreturn ?? '-' }}</span>
             </td>
             <td width="14%" class="center">
                 Screens Changed
@@ -611,13 +611,13 @@
                 
             </td>
             <td width="9%" class="center">
-            {{ $details->cf1_underflow ?? '-' }}
+            <span style="font-size: 6px;">{{ $details->cf1_underflow ?? '-' }}</span>
             </td>
             <td width="9.5%" class="center">
-            {{ $details->cf2_underflow ?? '-' }}
+            <span style="font-size: 6px;">{{ $details->cf2_underflow ?? '-' }}</span>
             </td>
             <td width="10%" class="center">
-            {{ $details->cf3_underflow ?? '-' }}
+            <span style="font-size: 6px;">{{ $details->cf3_underflow ?? '-' }}</span>
             </td>
             <td width="23%" class="bghijau" colspan="2">
                 DESANDER
@@ -959,15 +959,37 @@
             <td width="9.5%" class="center">
             {{ $details['cdu1_model'] ?? '-' }}
             </td>
+            @php
+                $modelMap = [
+                    '7200VFD' => 'DE-7200 VFD',
+                    '1000FHD' => 'DE-1000 FHD',
+                    '1000VFD' => 'DE-1000 VFD',
+                    '1000GBD' => 'DE-1000 GBD',
+                    '1000FRDRYER' => 'DE-1000 fr DRYER',
+                    'HNH' => 'CENTRIFUGE H&H',
+                    'CSI' => 'CENTRIFUGE CSI',
+                    'G-Tech BC20' => 'G-Tech BC20',
+                    'G-Tech Echo-3' => 'G-Tech Echo-3',
+                    'Elgin 1450 HD2' => 'Elgin 1450 HD2',
+                ];
+            @endphp
+
             <td width="9.5%" class="center">
-            {{ $details['cf1_model'] ?? '-' }}
+                <span style="font-size: 6px;">
+                    {{ $modelMap[$details['cf1_model']] ?? $details['cf1_model'] ?? '-' }}
+                </span>
             </td>
             <td width="9.5%" class="center">
-            {{ $details['cf2_model'] ?? '-' }}
+                <span style="font-size: 6px;">
+                    {{ $modelMap[$details['cf2_model']] ?? $details['cf2_model'] ?? '-' }}
+                </span>
             </td>
             <td width="9.5%" class="center">
-            {{ $details['cf3_model'] ?? '-' }}
+                <span style="font-size: 6px;">
+                    {{ $modelMap[$details['cf3_model']] ?? $details['cf3_model'] ?? '-' }}
+                </span>
             </td>
+
             <td width="13.75%">
                 Volume (bbls) : {{ $cuttings->volume ?? '-' }}
             </td>
