@@ -743,7 +743,7 @@
                 Cake Discard Density (Discard WT)
             </td>
             <td width="5%" class="kanan">
-                ({{ $desilters['mwunit'] ?? '-' }})
+                ({{ $details['mwunit'] ?? '-' }})
             </td>
             <td width="9%" class="center">
             {{ $details['cf1_cakediscdens'] ?? '-' }}
